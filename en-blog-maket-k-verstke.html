@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>How to prepare a Figma design for development: a checklist — safonovadsgn blog</title>
+<meta name="description" content="A 10-point checklist: how to prepare a Figma design for development so the finished site matches it — grid, styles, states, responsive, content.">
+<link rel="canonical" href="https://katysfreel.github.io/safonovadsgn/en-blog-maket-k-verstke.html">
+<meta property="og:type" content="article"><meta property="og:locale" content="en_US"><meta property="og:title" content="How to prepare a design for development so the site matches Figma"><meta property="og:url" content="https://katysfreel.github.io/safonovadsgn/blog-maket-k-verstke.html"><meta property="og:image" content="https://katysfreel.github.io/safonovadsgn/assets/og.jpg">
+<meta name="theme-color" content="#2f3cff"><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' fill='%232f3cff'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600&family=IBM+Plex+Mono:wght@400;500&family=Caveat:wght@500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="pages.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"How to prepare a design for development so the site matches Figma","datePublished":"2026-12-18","inLanguage":"ru","author":{"@type":"Person","name":"Ekaterina Safonova","url":"https://katysfreel.github.io/safonovadsgn/"},"mainEntityOfPage":"https://katysfreel.github.io/safonovadsgn/blog-maket-k-verstke.html"}</script>
+<style>
+article{display:grid;grid-template-columns:repeat(14,1fr);column-gap:var(--gut)}
+.meta{grid-column:1/5;font-size:12px;color:#888;position:sticky;top:12vh;align-self:start}.meta b{display:block;color:#111;font-weight:500;margin-bottom:4px}.meta a{color:var(--b)}
+.body{grid-column:6/13;font-size:15px;line-height:1.7}
+.body h1{font:600 clamp(36px,4.4vw,68px)/.95 'Inter Tight';letter-spacing:-.055em;margin-bottom:5vh;text-wrap:balance}
+.body h2{font:600 26px/1.15 'Inter Tight';letter-spacing:-.03em;margin:6vh 0 2vh;display:flex;gap:14px}.body h2 span{color:var(--b);font:400 13px/2 'IBM Plex Mono'}
+.body p{color:#333;margin-bottom:1.6vh;text-wrap:pretty}.body .ld{font:500 21px/1.4 'Inter Tight';letter-spacing:-.015em;color:#111}
+.cta{margin-top:10vh;padding:5vh 3vw;background:var(--b);color:#fff;display:grid;grid-template-columns:1.2fr 1fr;gap:3vw;align-items:center}.cta ul{list-style:none;margin:16px 0 0}.cta li{padding:5px 0 5px 18px;position:relative;font-size:13px}.cta li::before{content:"";position:absolute;left:0;top:11px;width:7px;height:7px;background:#fff}.ca{position:relative;aspect-ratio:1.4;background:#fff}.ca canvas{position:absolute;inset:0;width:100%;height:100%}.cta h3{font:600 34px/1 'Inter Tight';letter-spacing:-.04em;margin-bottom:14px}.cta p{color:#dfe1ff}.cta .btn{background:#fff;color:#111;margin-top:18px}.cta .btn:hover{background:#111;color:#fff}
+@media (max-width:760px){article{display:flex;flex-direction:column}article>*{min-width:0}.meta{position:static;order:9;margin:6vh 0 0}}
+
+.chips{display:flex;flex-wrap:wrap;gap:6px}.chips span{display:inline-flex;align-items:center;gap:6px;padding:6px 10px 6px 7px;border-radius:999px;box-shadow:inset 0 0 0 1px #e2e2e2;font-size:12px;background:#fff;color:#111}
+.chips img{width:14px;height:14px}.chips i{display:grid;place-items:center;min-width:14px;height:14px;padding:0 2px;border-radius:3px;background:#111;color:#fff;font:600 9px/1 'Inter Tight';font-style:normal}.chips i.cd{background:#2f3cff;font:600 8px/1 'IBM Plex Mono'}
+.ill{position:relative;aspect-ratio:16/8;margin:4vh 0}.ill canvas{position:absolute;inset:0;width:100%;height:100%}
+.au{display:flex;gap:12px;align-items:center;margin-bottom:18px}.av{width:44px;height:44px;flex:none;background:repeating-conic-gradient(var(--b) 0 25%,#fff 0 50%) 0 0/11px 11px}
+.meta .sl{color:#333;font-size:13px;margin-bottom:16px}.fx{list-style:none;display:flex;gap:16px;margin-bottom:16px}.fx b{display:block;font:600 22px/1 'Inter Tight';color:#111;letter-spacing:-.03em}
+.meta .btn{margin-top:18px}.meta a.btn{color:#fff}.meta .dt{margin-top:22px}
+.tl{font:400 20px/1.45 'Inter Tight';letter-spacing:-.01em;color:#111;margin:3vh 0 4vh;text-wrap:pretty}.tl b{display:block;font:400 11px/1 'IBM Plex Mono';color:#888;text-transform:uppercase;letter-spacing:.04em;margin-bottom:10px}
+.fq{border-top:1px solid #e6e6e6;padding:16px 0}.fq summary{cursor:pointer;font:500 18px/1.3 'Inter Tight';list-style:none}.fq summary::after{content:'+';float:right;color:var(--b)}.fq[open] summary::after{content:'−'}.fq p{margin-top:10px}
+.rel{margin-top:12vh}.rel h2{font:600 clamp(40px,5vw,80px)/.9 'Inter Tight';letter-spacing:-.06em;margin-bottom:6vh}.rg{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--gut)}
+.rg a{display:block}.rg .lb{display:block;padding:3px 6px;background:#efefef;font-size:11px;text-transform:uppercase;transition:background .3s,color .3s}.rg a:hover .lb{background:var(--b);color:#fff}
+.rg .cv{position:relative;aspect-ratio:1.25;background:#f6f6f6}.rg .cv canvas{position:absolute;inset:0;width:100%;height:100%}.rg b{display:block;margin-top:12px;font:500 22px/1.15 'Inter Tight';letter-spacing:-.03em;transition:color .3s}.rg a:hover b{color:var(--b)}
+@media (max-width:760px){.cta{grid-template-columns:1fr}.rg{display:grid;grid-template-columns:1fr;gap:5vh}.rg a{grid-column:auto;margin:0}}
+.lang{font-size:12px;color:#888;letter-spacing:.04em}.lang b{color:#111;font-weight:500}.lang a:hover{color:var(--b)}
+.am{margin:2vh 0 0;font-size:12px;color:#888}.am a{color:var(--b)}.am a:hover{color:#111}
+.snav{position:fixed;right:2vw;top:50%;translate:0 -50%;z-index:60;display:flex;flex-direction:column;gap:12px}
+.snav a{display:flex;align-items:center;justify-content:flex-end;gap:12px;cursor:pointer;font-size:12px;color:#111}.snav a span{opacity:0;translate:8px 0;transition:.3s;white-space:nowrap;background:#fff;padding:2px 6px}
+.snav a i{width:8px;height:8px;border-radius:50%;background:#ccc;transition:.3s}.snav a.on i{background:var(--b);scale:1.5}.snav:hover a span{opacity:1;translate:0}.snav a:hover i{background:#111}.snav a.on span{opacity:.6;translate:0}
+@media (max-width:1100px){.snav{display:none}}
+</style><script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Can you build a site if the design has no mobile version?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. I’ll design the mobile version myself and agree it with you before the build."}}, {"@type": "Question", "name": "How much does building from a design cost?", "acceptedAnswer": {"@type": "Answer", "text": "It depends on the number of pages and the complexity of animations. I’ll name the exact price after we discuss the task; building from a design starts at 35k ₽."}}, {"@type": "Question", "name": "What if there’s no design at all?", "acceptedAnswer": {"@type": "Answer", "text": "I’ll design it from scratch, and if you need the site urgently — an express website in 2 days from 25k ₽."}}]}</script>
+</head><body>
+<div class="top"><a class="logo" href="en.html">safonovadsgn</a><nav><a href="en.html#works">work</a><a href="en.html#services">services</a><a href="en.html#prices">prices</a><a href="en.html#about">about</a><a href="en.html#contacts">contacts</a></nav><span class="tr"><span class="lang"><a href="blog-maket-k-verstke.html" hreflang="ru" title="Russian version">RU</a> / <b>EN</b></span><a class="btn" data-tg>Discuss your project →</a></span></div>
+
+<article>
+ <aside class="meta">
+  <div class="au"><div class="av"></div><div><b>Ekaterina Safonova</b>web designer & front-end developer</div></div>
+  <p class="sl">I make websites end-to-end: pixel-perfect builds from designs, design from scratch, admin panels and integrations.</p>
+  <ul class="fx"><li><b>40+</b>projects</li><li><b>5+</b>years in IT</li><li><b>2 days</b>express website</li></ul>
+  <div class="chips"><span><img src="https://cdn.simpleicons.org/claude" alt="" width="14" height="14">Claude</span><span><img src="https://cdn.simpleicons.org/wordpress" alt="" width="14" height="14">WordPress</span><span><img src="assets/tilda.svg" alt="" width="14" height="14">Tilda</span><span><img src="https://cdn.simpleicons.org/figma" alt="" width="14" height="14">Figma</span></div>
+  <a class="btn" data-tg>Discuss your project →</a></aside>
+ <div class="body">
+  <h1>How to prepare a design for development so the site matches Figma</h1>
+  <p class="am"><time datetime="2026-12-18">December 18, 2026</time> · 6 min read · <a href="en-blog.html">all articles →</a></p>
+  <div class="ill" id="ill"></div>
+  <div class="tl"><b>In short</b>For a site to match Figma, the design is prepared in advance: grid, styles, states, responsive versions, components, real content. After the build — overlaying the design on the site to check it.</div>
+  <p class="ld">Most differences between a design and the finished site appear not in code but already in Figma. Here is what I check in every design before building it.</p>
+
+  <h2><span>01</span>Grid and spacing</h2>
+  <p>Columns, margins and the spacing scale should be defined, not eyeballed. If blocks sit on the grid, the developer repeats it in code once and everything lines up.</p>
+  <h2><span>02</span>Text styles and colours</h2>
+  <p>All headings, paragraphs and colours are Figma styles. Five similar greys or three sizes of an “almost identical” heading turn into extra rules and inaccuracies.</p>
+  <h2><span>03</span>Element states</h2>
+  <p>Hover, press, disabled button, field error, empty list. If a state isn’t in the design, the developer will invent it — and not necessarily the way the author intended.</p>
+  <h2><span>04</span>Responsive</h2>
+  <p>At least three widths: 1440, 768 and 375. If there’s no mobile version, design it before the build, not during.</p>
+  <h2><span>05</span>Components</h2>
+  <p>Repeating cards, buttons and forms are components with variants. Then in code they become one component too.</p>
+  <h2><span>06</span>Real content</h2>
+  <p>A long title, three lines instead of one, a photo in a different format. Test the design with real copy: the site will live with it, not with “Lorem ipsum”.</p>
+  <h2><span>07</span>Fonts and licences</h2>
+  <p>Fonts must be available for the web, and images and icons need a clear licence. Better to find out in advance.</p>
+  <h2><span>08</span>Animations</h2>
+  <p>If the site will have motion, describe it: what moves, when and how fast. A short video or prototype is enough.</p>
+  <h2><span>09</span>Graphics export</h2>
+  <p>Icons in SVG, photos in good resolution. Layers are named clearly, extra hidden layers removed.</p>
+  <h2><span>10</span>Checking after the build</h2>
+  <p>I lay the design over the finished site and fix it until the difference is zero. Ask your developer to show you this check — it’s the best way to make sure the site matches the design.</p>
+
+  <div class="cta"><div><h3>Have a design or just an idea?</h3><p>Write to me — I’ll look at the task and give you the timeline and price within a day.</p>
+  <ul><li>pixel-perfect match with the design</li><li>I work under contract</li><li>website in 2 days — from 25k ₽</li></ul><a class="btn" data-tg>Discuss your project →</a></div><div class="ca" id="ca"></div></div>
+  <h2 id="faq"><span>11</span>FAQ</h2><details class="fq"><summary>Can you build a site if the design has no mobile version?</summary><p>Yes. I’ll design the mobile version myself and agree it with you before the build.</p></details><details class="fq"><summary>How much does building from a design cost?</summary><p>It depends on the number of pages and the complexity of animations. I’ll name the exact price after we discuss the task; building from a design starts at 35k ₽.</p></details><details class="fq"><summary>What if there’s no design at all?</summary><p>I’ll design it from scratch, and if you need the site urgently — an express website in 2 days from 25k ₽.</p></details>
+ </div>
+</article>
+<section class="rel"><h2>Read next</h2><div class="rg">
+ <a href="en-blog.html" ><span class="lb">02 · soon</span><div class="cv" id="cv1"></div><b>Tilda or code: what to choose for your website</b></a>
+ <a href="en-blog.html" ><span class="lb">03 · soon</span><div class="cv" id="cv2"></div><b>What a website’s price is made of</b></a>
+ <a href="en-projects.html" ><span class="lb">work</span><div class="cv" id="cv3"></div><b>Projects built with this checklist →</b></a></div></section>
+<div class="foot"></div><script src="site.js"></script><script>pixArt(document.getElementById('ill'),3);pixArt(document.getElementById('ca'),11);[5,9,13].forEach((k,i)=>pixArt(document.getElementById('cv'+(i+1)),k))</script>
+<script>
+// точки-навигация по разделам статьи, как в кейсах
+(()=>{const hs=[...document.querySelectorAll('.body h2')],n=document.createElement('nav');n.className='snav';n.setAttribute('aria-label','Article sections');
+ n.innerHTML=hs.map(h=>`<a><span>${h.textContent.replace(/^\d+/,'').trim()}</span><i></i></a>`).join('');document.body.append(n);const as=[...n.children];
+ as.forEach((a,i)=>a.onclick=()=>scrollTo({top:hs[i].getBoundingClientRect().top+scrollY-innerHeight*.2,behavior:'smooth'}));
+ const ft=document.querySelector('.sfoot');(function f(){let k=0;hs.forEach((h,i)=>{if(h.getBoundingClientRect().top<innerHeight*.45)k=i});as.forEach((a,i)=>a.classList.toggle('on',i===k));
+  n.style.opacity=ft&&ft.getBoundingClientRect().top<innerHeight*.6?0:1;requestAnimationFrame(f)})()})();
+</script><script src="tg.js"></script><script src="menu.js"></script></body></html>

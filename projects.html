@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Все проекты — Екатерина Сафонова, дизайн и разработка сайтов</title>
+<meta name="description" content="Портфолио Екатерины Сафоновой: сайты на Next.js, WordPress и Tilda — коттеджный посёлок, digital-агентство, кофейня, агентство недвижимости, фотограф, производитель контейнеров.">
+<link rel="canonical" href="https://katysfreel.github.io/safonovadsgn/projects.html">
+<meta property="og:type" content="website"><meta property="og:locale" content="ru_RU"><meta property="og:title" content="Все проекты — safonovadsgn"><meta property="og:url" content="https://katysfreel.github.io/safonovadsgn/projects.html"><meta property="og:image" content="https://katysfreel.github.io/safonovadsgn/assets/og.jpg">
+<meta name="theme-color" content="#2f3cff"><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' fill='%232f3cff'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600&family=IBM+Plex+Mono:wght@400;500&family=Caveat:wght@500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="pages.css">
+<style>
+/* каталог: сетка главной (14 колонок) — слева фильтры и карточка обо мне, справа проекты по 3 колонки */
+.wrap{display:grid;grid-template-columns:repeat(14,1fr);column-gap:var(--gut);align-items:start}
+.side{grid-column:1/5;position:sticky;top:12vh;max-height:84vh;overflow:auto;scrollbar-width:none;padding-bottom:2vh}.side::-webkit-scrollbar{display:none}
+.side h1{font:600 clamp(36px,3.6vw,58px)/.9 'Inter Tight';letter-spacing:-.06em;margin-bottom:3vh}.side h1 sup{font:400 12px/1 'IBM Plex Mono';letter-spacing:0;color:#888;vertical-align:top;margin-left:6px}
+.fg{margin-bottom:18px}.fg>span{display:block;font-size:11px;color:#888;text-transform:uppercase;margin-bottom:8px}.fg div{display:flex;flex-wrap:wrap;gap:6px}
+.fg button{display:inline-flex;align-items:center;gap:6px;border:0;cursor:pointer;padding:6px 11px 6px 8px;border-radius:999px;background:#fff;box-shadow:inset 0 0 0 1px #ddd;font:400 12px/1 'IBM Plex Mono';color:#111;transition:background .2s,color .2s,box-shadow .2s}
+.fg button:hover{box-shadow:inset 0 0 0 1px #111}.fg button.on{background:#111;color:#fff;box-shadow:none}.fg button i{font-style:normal;opacity:.45}.fg button.all{padding-left:11px}
+.fg svg,.cd em svg{width:13px;height:13px;flex:none;fill:none;stroke:currentColor;stroke-width:1.4}.fg img{width:13px;height:13px}.fg b.t,.cd em b.t{display:grid;place-items:center;width:13px;height:13px;border-radius:3px;background:#111;color:#fff;font:600 8px/1 'Inter Tight'}.fg button.on b.t{background:#fff;color:#111}
+.me{margin-top:4vh;padding-top:22px;background:radial-gradient(circle,rgba(17,17,17,.45) 1px,transparent 1.5px) 0 0/8px 4px repeat-x}
+.au{display:flex;gap:12px;align-items:center;margin-bottom:14px}.av{width:44px;height:44px;flex:none;background:repeating-conic-gradient(var(--b) 0 25%,#fff 0 50%) 0 0/11px 11px}.au b{display:block;font:500 14px/1.2 'Inter Tight'}.au small{font-size:11px;color:#888}
+.me ul{list-style:none;display:flex;gap:18px;margin:14px 0}.me li{font-size:11px;color:#888}.me li b{display:block;font:600 22px/1 'Inter Tight';color:#111;letter-spacing:-.03em}
+.xp{display:block;margin:16px 0;padding:14px 16px;background:#111;color:#fff;transition:background .3s}.xp:hover{background:var(--b)}.xp b{display:flex;justify-content:space-between;font:500 18px/1.1 'Inter Tight'}.xp small{display:block;margin-top:6px;font-size:11px;color:#aaa}.xp:hover small{color:#dfe2ff}
+.side .btn{width:100%;justify-content:center}
+.cat{grid-column:6/15;display:grid;grid-template-columns:repeat(3,1fr);gap:6vh var(--gut);min-height:60vh}
+.cd{display:block;min-width:0;transition:opacity .35s,transform .35s}.cd.hid{display:none}.cd.out{opacity:0;transform:translateY(12px)}
+.cd .lb{display:flex;justify-content:space-between;gap:8px;white-space:nowrap;padding:3px 6px;background:#efefef;font-size:11px;text-transform:uppercase;transition:background .3s,color .3s}.cd .lb b{font-weight:400;opacity:.6}.cd .lb>span{overflow:hidden;text-overflow:ellipsis}
+.cd:hover .lb{background:var(--b);color:#fff}
+.cd .pi{position:relative;overflow:hidden;background:#f2f2f2;aspect-ratio:1.6}.cd .pi img{width:100%;height:100%;object-fit:cover;object-position:top;display:block;transition:transform .4s}
+.cd .pi img.nt{transform:scale(1.32);object-position:center}.cd:hover .pi img{transform:scale(1.04)}.cd:hover .pi img.nt{transform:scale(1.36)}
+.cd .pi.art{background:#f4f4f4}.cd .pi canvas{position:absolute;inset:0;width:100%;height:100%;transition:opacity .15s}
+.cd p{margin-top:8px;font-size:12px;color:#333;text-wrap:pretty}.cd em{display:flex;flex-wrap:wrap;gap:4px;margin-top:8px;font-style:normal}.cd em span{display:inline-flex;align-items:center;gap:5px;font-size:10px;color:#666;padding:3px 7px 3px 5px;box-shadow:inset 0 0 0 1px #e3e3e3;border-radius:999px}.cd em img{width:11px;height:11px}.cd em svg{width:11px;height:11px}
+.empty{grid-column:1/-1;color:#888;display:none}.fbt{display:none;align-items:center;gap:6px;border:0;border-radius:999px;background:#111;color:#fff;padding:8px 14px;font:400 12px/1 'IBM Plex Mono';cursor:pointer}
+@media (max-width:1100px){.side{grid-column:1/6}.cat{grid-column:7/15;grid-template-columns:1fr 1fr}}
+@media (max-width:760px){body{overflow-x:clip}.wrap{display:block}.side{position:sticky;top:0;z-index:40;max-height:90vh;overflow:auto;margin:0 -4vw 4vh;padding:calc(2vh + 50px) 4vw 10px;background:rgba(255,255,255,.96);backdrop-filter:blur(6px)}.side h1{font-size:30px;margin:0;display:flex;align-items:center;justify-content:space-between}.side .fg{display:none}.side.open .fg{display:block}.side.open h1{margin-bottom:2vh}.fbt{display:inline-flex!important}.side .fg div{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-right:0}.side .fg div::-webkit-scrollbar{display:none}.fg button{flex:none}
+ .me{display:none}.cat{grid-template-columns:repeat(2,minmax(0,1fr));gap:5vh 12px}.cd .lb>span{overflow:hidden;text-overflow:ellipsis}.cd .lb b{display:none}.cd p{display:none}}
+</style></head><body>
+<div class="top"><a class="logo" href="index.html">safonovadsgn</a><nav><a href="index.html#works" class="on">работы</a><a href="index.html#services">услуги</a><a href="index.html#prices">цены</a><a href="index.html#about">обо мне</a><a href="index.html#contacts">контакты</a></nav><span class="tr"><span class="lang"><b>RU</b> / <a href="en-projects.html" hreflang="en" title="English version">EN</a></span><a class="btn" data-tg>Обсудить задачу →</a></span></div>
+
+<div class="wrap">
+<aside class="side">
+ <h1><span>Все проекты<sup id="cnt"></sup></span><button class="fbt" type="button" onclick="this.closest('.side').classList.toggle('open')">фильтры ⌄</button></h1>
+ <div class="fg" data-k="r"><span>что я делала</span><div></div></div>
+ <div class="fg" data-k="p"><span>на чём сделан</span><div></div></div>
+ <div class="fg" data-k="y"><span>тип сайта</span><div></div></div>
+ <div class="fg" data-k="t"><span>что посмотреть</span><div></div></div>
+ <div class="me">
+  <div class="au"><div class="av"></div><div><b>Екатерина Сафонова</b><small>веб-дизайнер и&nbsp;фронтенд-разработчик</small></div></div>
+  <p style="font-size:12px;color:#333">Делаю сайты под ключ: дизайн с&nbsp;нуля, вёрстка по&nbsp;макетам без расхождений, контроль вёрстки других команд.</p>
+  <ul><li><b>40+</b>проектов</li><li><b>5+</b>лет в&nbsp;IT</li><li><b>1–3</b>итерации правок</li></ul>
+  <a class="xp" data-tg><b>Сайт за&nbsp;2&nbsp;дня <span>25 тыс. ₽</span></b><small>день — согласуем, день — делаем и&nbsp;запускаем; уникальный дизайн</small></a>
+ </div>
+</aside>
+<main class="cat" id="cat" aria-label="Каталог проектов"></main>
+</div>
+
+<div class="foot"><span>© 2026 safonovadsgn</span><a href="blog.html">блог</a><a href="privacy.html">политика конфиденциальности</a><a href="index.html">на главную ↑</a></div>
+<script>
+const A='assets/';
+const I={
+ 'дизайн':'<svg viewBox="0 0 16 16"><path d="M3 13l2-6 6-4 2 2-4 6-6 2zM5 7l4 4M10 3l3 3"/></svg>',
+ 'вёрстка':'<svg viewBox="0 0 16 16"><path d="M5.5 4.5L2 8l3.5 3.5M10.5 4.5L14 8l-3.5 3.5"/></svg>',
+ 'контроль вёрстки':'<svg viewBox="0 0 16 16"><path d="M1.5 8s2.5-4.5 6.5-4.5S14.5 8 14.5 8 12 12.5 8 12.5 1.5 8 1.5 8z"/><circle cx="8" cy="8" r="2"/></svg>',
+ 'Код':'<svg viewBox="0 0 16 16"><path d="M5.5 4.5L2 8l3.5 3.5M10.5 4.5L14 8l-3.5 3.5"/></svg>',
+ 'доработки':'<svg viewBox="0 0 16 16"><path d="M10 2.5a3 3 0 00-3.6 3.9L2.5 10.3l2.2 2.2 3.9-3.9A3 3 0 0012.5 5l-1.8 1.8-1.5-1.5L11 3.5"/></svg>','в работе':'<svg viewBox="0 0 16 16"><circle cx="8" cy="8" r="6"/><path d="M8 4.5V8l2.5 1.5"/></svg>',
+ 'Tilda':'<img src="assets/tilda.svg" alt="">','WordPress':'<img src="https://cdn.simpleicons.org/wordpress" alt="">',
+ 'лендинг':'<svg viewBox="0 0 16 16"><rect x="3" y="2" width="10" height="12" rx="1"/></svg>',
+ 'многостраничный':'<svg viewBox="0 0 16 16"><rect x="5" y="2" width="9" height="10" rx="1"/><path d="M3 5v9h8"/></svg>',
+ 'кейс':'<svg viewBox="0 0 16 16"><path d="M3 3h10v10H3zM6 6h4M6 9h4"/></svg>','сайт':'<svg viewBox="0 0 16 16"><circle cx="8" cy="8" r="6"/><path d="M2 8h12M8 2c2 2 2 10 0 12M8 2c-2 2-2 10 0 12"/></svg>','Behance':'<img src="https://cdn.simpleicons.org/behance" alt="">','Instagram':'<img src="https://cdn.simpleicons.org/instagram" alt="">'};
+// [название, описание, картинка, ссылка, что посмотреть, что я делала, на чём, тип]
+const P=[
+ ['Удачный посёлок','Сайт коттеджного посёлка: 30+ страниц за 17 дней, админ-панель, amoCRM, SEO.','pj2/udachniy.jpg','case-udachniy.html','кейс',['вёрстка'],'Код','многостраничный'],
+ ['Acquire','Сайт международного digital-агентства: структура, UI/UX, WordPress.','pj2/acqcover.jpg','case-acquire.html','кейс',['дизайн','вёрстка'],'WordPress','многостраничный'],
+ ['Morncoffee','Кофейня Sober Rave Coffee: идея, айдентика, дизайн и разработка.','pj2/morn.jpg','case-morncoffee.html','кейс',['дизайн','вёрстка'],'Код','лендинг'],
+ ['Alekhin’s Home','Агентство недвижимости в Батуми.','pj2/alekhins.jpg','https://alekhins-home.com/','сайт',['дизайн','вёрстка'],'Tilda','многостраничный'],
+ ['Стивен Кинг','Лонгрид о Стивене Кинге.','pj/king.jpg','https://stephenking-site.tilda.ws/','сайт',['дизайн','вёрстка'],'Tilda','лендинг'],
+ ['SA Adventures','Сайт туров по Южной Африке.','shots/south-african.jpg','https://south-african-adventures.tilda.ws/','сайт',['дизайн','вёрстка'],'Tilda','лендинг'],
+ ['Фотограф из Вены','Сайт-портфолио фотографа в Вене.','pj/foto.jpg','https://deinfotograf.at/','сайт',['дизайн','контроль вёрстки'],'','многостраничный'],
+ ['Торговый дом Громко','Производитель контейнеров.','pj2/tdgromko.jpg','https://tdgromko.ru/','сайт',['дизайн','контроль вёрстки'],'','многостраничный'],
+ ['DGM Contracting','Архитектурное агентство в Дубае.','pj/arch.jpg','https://www.dgmcontractingllc.com/','сайт',['дизайн','контроль вёрстки'],'','многостраничный'],
+ ['ClayPaky Россия','Официальный портал ClayPaky в России, около 30 страниц.','pj2/claypaky.jpg','https://claypaky.ru/','сайт',['дизайн'],'','многостраничный'],
+ ['Школа английского','Сайт онлайн-школы английского языка.','pj/eng.jpg','https://www.behance.net/gallery/211345163/Website-for-online-English-school-Web-design','Behance',['дизайн'],'','лендинг'],
+ ['Gromkom','Доработки сайта международного производителя.','pj2/gromkom.jpg','https://ru.gromkom.com/','сайт',['доработки'],'WordPress','многостраничный'],
+ ['Triple-P','Новые разделы, блоки и правки.','pj2/triplep.jpg','https://triple-p.ru/','сайт',['доработки'],'WordPress','многостраничный'],
+ ['E-dictum','Сайт маркетингового агентства.','pj2/edictum.jpg','https://e-dictum.ru/','сайт',['дизайн','контроль вёрстки'],'','многостраничный'],
+ ['Woodslab','Мебель из массива: дизайн и вёрстка на Tilda.','pj2/woodslab.jpg','https://wood-slab-site.tilda.ws/','сайт',['дизайн','вёрстка'],'Tilda','лендинг'],
+ ['Skillbox: реферальная программа','Сайт реферальной программы Skillbox.','pj2/skillbox.jpg','https://go.skillbox.ru/referral/','сайт',['вёрстка'],'Код','лендинг'],
+ ['Sarma','Мебельный магазин (студия iBrush), карточки с конфигуратором.','pj2/sarma.jpg','https://sarmamebel.ru/','сайт',['вёрстка'],'Код','многостраничный'],
+ ['Кассиопея','Ювелирный магазин (студия iBrush).','pj2/cassiopea.jpg','https://cassiopea.ru/','сайт',['вёрстка'],'Код','многостраничный'],
+ ['Egis Pro','Сайт компании (студия iBrush).','pj2/egispro.jpg','https://egispro.ru/','сайт',['вёрстка'],'Код','многостраничный'],
+ ['Стиль кухни','Производитель кухонь (студия iBrush).','pj2/stilkuhni.jpg','https://www.stilkuhni.ru/','сайт',['вёрстка'],'Код','многостраничный'],
+ ['Hi-End Performance','Логотип и дизайн сайта на Tilda.','pj2/hiend.jpg','','в работе',['дизайн'],'Tilda','лендинг'],
+ ['Бутик-отель','Дизайн сайта бутик-отеля.','pj2/hotel.jpg','','',['дизайн'],'','лендинг'],
+ ['Catalyst','Ивент-агентство: главная и визуал с нейросетями.','pj2/catalyst.jpg','https://catalystrussia.ru/','сайт',['дизайн'],'','лендинг'],
+ ['Sovere','Дизайн интернет-магазина.','pj2/sovere.jpg','https://www.behance.net/gallery/212905401/SOVERE-Online-Store-Design','Behance',['дизайн'],'','многостраничный'],
+ ['Питомник кошек','Дизайн сайта питомника кошек.','pj2/cattery.jpg','https://www.behance.net/gallery/219458263/Website-design-for-a-cats-cattery','Behance',['дизайн'],'','лендинг'],
+ ['Vip-Gid Турция','Таплинк для гида по Турции — дизайн за 4 дня.','','','',['дизайн'],'','лендинг'],
+];
+const C=document.getElementById('cat'),TAG={'кейс':'кейс →','сайт':'сайт ↗','Behance':'Behance ↗','Instagram':'Instagram* ↗'},chip=v=>`<span>${I[v]||''}${v}</span>`;
+C.innerHTML=P.map(([n,d,im,u,t,rs,pl,ty],i)=>{const ext=u&&!u.startsWith('case-'),tag=u?'a':'div',href=u?` href="${u}"${ext?' target="_blank" rel="noopener"':''}`:'';
+ return `<${tag} class="cd" data-t="${t}" data-r="${rs.join('|')}" data-p="${pl}" data-y="${ty}"${href}><span class="lb"><span>${String(i+1).padStart(3,'0')} ${n}</span><b>${u?TAG[t]:(t==='в работе'?'в работе':'')}</b></span><div class="pi${im?'':' art'}" data-s="${i+3}">${im?`<img src="${A+im}" alt="${n} — ${d}" loading="lazy" class="${im.startsWith('pj/')&&im!=='pj/coffee.jpg'?'nt':''}">`:''}</div><p>${d}</p><em>${rs.map(chip).join('')}${pl?chip(pl):''}</em></${tag}>`}).join('')+'<p class="empty" id="emp">Таких проектов пока нет — сбросьте фильтр.</p>';
+// фильтры с количеством проектов
+const F={t:'',r:'',p:'',y:''},ALL='все',G={r:['дизайн','вёрстка','доработки','контроль вёрстки'],p:['Код','Tilda','WordPress'],y:['лендинг','многостраничный'],t:['кейс','сайт','Behance','в работе']},NM={'кейс':'подробный кейс','сайт':'живой сайт','Behance':'Behance','Instagram':'Instagram*','дизайн':'только макет','в работе':'в работе'};
+const has=(k,c,v)=>k==='r'?c.dataset.r.split('|').includes(v):c.dataset[k]===v;
+const cards=[...C.querySelectorAll('.cd')];
+document.querySelectorAll('.fg').forEach(g=>{const k=g.dataset.k,box=g.querySelector('div');
+ box.innerHTML=[ALL,...G[k]].map(v=>`<button data-v="${v===ALL?'':v}" class="${v===ALL?'on all':''}">${v===ALL?ALL:(I[v]||'')+(k==='t'&&NM[v]||v)+` <i>${cards.filter(c=>has(k,c,v)).length}</i>`}</button>`).join('');
+ box.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;box.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));F[k]=b.dataset.v;apply()})});
+const cnt=document.getElementById('cnt');
+function apply(){let n=0;cards.forEach(c=>{const ok=Object.keys(F).every(k=>!F[k]||has(k,c,F[k]));
+  if(ok){n++;c.classList.remove('hid');requestAnimationFrame(()=>c.classList.remove('out'))}else c.classList.add('out','hid')});cnt.textContent=n;document.getElementById('emp').style.display=n?'none':'block'}
+apply();
+// пиксельное проявление картинок, как на главной
+function pix(w){const img=w.querySelector('img');const cv=document.createElement('canvas');w.appendChild(cv);const ctx=cv.getContext('2d');
+ const go=()=>{if(!w.clientWidth)return;const Wd=cv.width=w.clientWidth,H=cv.height=w.clientHeight,sz=[40,20,10,5,3];let i=0;img.style.opacity=0;const t=document.createElement('canvas'),tc=t.getContext('2d'),k=img.classList.contains('nt')?1.32:1;
+  (function st(){if(i>=sz.length){img.style.opacity=1;cv.style.opacity=0;return}const b=sz[i++],sw=Math.ceil(Wd/b),sh=Math.ceil(H/b);t.width=sw;t.height=sh;const r=Math.max(sw/img.naturalWidth,sh/img.naturalHeight)*k;
+   tc.drawImage(img,(sw-img.naturalWidth*r)/2,k>1?(sh-img.naturalHeight*r)/2:0,img.naturalWidth*r,img.naturalHeight*r);ctx.imageSmoothingEnabled=false;ctx.clearRect(0,0,Wd,H);ctx.drawImage(t,0,0,Wd,H);setTimeout(st,90)})()};
+ img.complete&&img.naturalWidth?go():img.addEventListener('load',go,{once:true})}
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){pix(e.target.querySelector('.pi'));io.unobserve(e.target)}}),{threshold:.15});
+cards.forEach(c=>{const p=c.querySelector('.pi');if(p.classList.contains('art')){addEventListener('load',()=>window.pixArt&&pixArt(p,+p.dataset.s))}else io.observe(c)});
+</script><script src="site.js"></script><script src="tg.js"></script><script src="menu.js"></script></body></html>

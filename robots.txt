@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://katysfreel.github.io/safonovadsgn/sitemap.xml

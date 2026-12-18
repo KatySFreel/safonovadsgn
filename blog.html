@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Блог о дизайне и разработке сайтов — Екатерина Сафонова</title>
+<meta name="description" content="Статьи веб-дизайнера и фронтенд-разработчика Екатерины Сафоновой: как подготовить макет к вёрстке, выбрать платформу и сколько стоит сайт.">
+<link rel="canonical" href="https://katysfreel.github.io/safonovadsgn/blog.html">
+<meta property="og:type" content="website"><meta property="og:locale" content="ru_RU"><meta property="og:title" content="Блог — safonovadsgn"><meta property="og:url" content="https://katysfreel.github.io/safonovadsgn/blog.html"><meta property="og:image" content="https://katysfreel.github.io/safonovadsgn/assets/og.jpg">
+<meta name="theme-color" content="#2f3cff"><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' fill='%232f3cff'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600&family=IBM+Plex+Mono:wght@400;500&family=Caveat:wght@500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="pages.css">
+<style>
+.list{border-top:1px solid #111}
+.post{display:grid;grid-template-columns:repeat(14,1fr);column-gap:var(--gut);align-items:baseline;padding:4.5vh 0;border-bottom:1px solid #e2e2e2;transition:padding .35s}
+.post .n{grid-column:1/2;color:#999}.post h2{grid-column:2/9;font:600 clamp(26px,3vw,46px)/1 'Inter Tight';letter-spacing:-.045em;transition:color .25s}
+.post p{grid-column:9/13;color:#555;font-size:13px}.post .m{grid-column:13/15;justify-self:end;font-size:12px;color:#999;text-align:right}
+a.post:hover h2{color:var(--b)}a.post:hover{padding-left:12px}
+.post.soon{opacity:.45}.post.soon .m{color:var(--b)}
+.ill{aspect-ratio:16/5}
+.tg{margin-top:10vh;display:flex;gap:24px;align-items:center;flex-wrap:wrap}.tg .pen{font-size:26px;rotate:-3deg}
+@media (max-width:760px){.post{display:block}.post h2{margin:6px 0 10px}.post .m{text-align:left;margin-top:8px}}
+
+.chips{display:flex;flex-wrap:wrap;gap:6px}.chips span{display:inline-flex;align-items:center;gap:6px;padding:6px 10px 6px 7px;border-radius:999px;box-shadow:inset 0 0 0 1px #e2e2e2;font-size:12px;background:#fff;color:#111}
+.chips img{width:14px;height:14px}.chips i{display:grid;place-items:center;min-width:14px;height:14px;padding:0 2px;border-radius:3px;background:#111;color:#fff;font:600 9px/1 'Inter Tight';font-style:normal}.chips i.cd{background:#2f3cff;font:600 8px/1 'IBM Plex Mono'}
+.ill{position:relative;aspect-ratio:16/8;margin:4vh 0}.ill canvas{position:absolute;inset:0;width:100%;height:100%}
+.lang{font-size:12px;color:#888;letter-spacing:.04em}.lang b{color:#111;font-weight:500}.lang a:hover{color:var(--b)}
+</style></head><body>
+<div class="top"><a class="logo" href="index.html">safonovadsgn</a><nav><a href="index.html#works">работы</a><a href="index.html#services">услуги</a><a href="index.html#prices">цены</a><a href="index.html#about">обо мне</a><a href="index.html#contacts">контакты</a></nav><span class="tr"><span class="lang"><b>RU</b> / <a href="en-blog.html" hreflang="en" title="English version">EN</a></span><a class="btn" data-tg>Обсудить задачу →</a></span></div>
+
+<div class="lead"><h1 class="h1">Блог</h1><p>Пишу о&nbsp;том, с&nbsp;чем сталкиваюсь в&nbsp;работе: макеты, вёрстка, платформы, сроки и&nbsp;деньги. Коротко и&nbsp;по&nbsp;делу.</p></div>
+
+<div class="ill" id="ill"></div>
+<main class="list">
+ <a class="post" href="blog-maket-k-verstke.html"><span class="n">01</span><h2>Как подготовить макет к&nbsp;вёрстке, чтобы сайт совпал с&nbsp;Figma</h2><p>Чек-лист из&nbsp;10 пунктов: сетка, стили, состояния, адаптив.</p><span class="m">18 декабря 2026<br>6 мин</span></a>
+ <div class="post soon"><span class="n">02</span><h2>Tilda или код: что выбрать для сайта</h2><p>Когда конструктора хватает, а&nbsp;когда лучше писать с&nbsp;нуля.</p><span class="m">скоро</span></div>
+ <div class="post soon"><span class="n">03</span><h2>Из&nbsp;чего складывается стоимость сайта</h2><p>Разбираю КП по&nbsp;строчкам.</p><span class="m">скоро</span></div>
+</main>
+
+<div class="tg"><a class="btn btn--ghost" href="https://t.me/designshkatulka" target="_blank" rel="noopener">«Дизайн-шкатулка» в&nbsp;Telegram ↗</a><span class="pen">там — короткие заметки</span></div>
+
+<div class="foot"></div><script src="site.js"></script><script>pixArt(document.getElementById('ill'),7)</script>
+<script src="tg.js"></script><script src="menu.js"></script></body></html>
