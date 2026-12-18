@@ -147,3 +147,6 @@
   };
   document.readyState === 'loading' ? addEventListener('DOMContentLoaded', go) : go();
 })();
+
+/* шапка на телефоне: логотип слева, кнопки прижаты вправо */
+(() => { const st = document.createElement('style'); st.textContent = '@media (max-width:760px){.top{display:flex!important;justify-content:space-between;gap:8px}.top .tr{margin-left:auto;display:flex;align-items:center;gap:8px}.top .logo{flex:none}}@media (max-width:380px){.top .logo{font-size:14px}.top .tr .btn{padding-left:14px;padding-right:14px}}'; document.head.append(st) })();
