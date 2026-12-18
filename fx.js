@@ -104,3 +104,46 @@
   addEventListener('load', go);
   const P = new Set(); new MutationObserver(ms => { const was = P.size; ms.forEach(m => m.addedNodes.forEach(x => { const e = x.nodeType === 1 ? x : x.parentNode; if (e) P.add(e) })); if (!was && P.size) requestAnimationFrame(() => { P.forEach(e => e.isConnected && run(e)); P.clear() }) }).observe(document.documentElement, { childList: true, subtree: true });
 })();
+
+/* частые вопросы в статьях — как переписка на главной */
+(() => {
+  const go = () => {
+    const qs = [...document.querySelectorAll('details.fq')]; if (!qs.length) return;
+    const EN = document.documentElement.lang === 'en';
+    const st = document.createElement('style');
+    st.textContent = `.fqchat{--qb:#2f3cff;display:flex;flex-direction:column;gap:14px;margin-top:18px}
+.fqchat .msgs{min-height:220px;display:flex;flex-direction:column;gap:10px;justify-content:flex-end}
+.fqchat .crow{display:flex;align-items:flex-end;gap:8px}.fqchat .crow.me{justify-content:flex-end}
+.fqchat .mq2{position:relative;max-width:78%;padding:9px 14px 20px;border-radius:18px;font:400 15px/1.45 'Inter Tight',sans-serif;letter-spacing:-.01em;animation:fqpop .45s cubic-bezier(.2,.7,.2,1)}
+.fqchat .mq2.me{background:var(--qb);color:#fff;border-bottom-right-radius:4px}
+.fqchat .mq2.her,.fqchat .mq2.typing{background:#f1f1f1;border-bottom-left-radius:4px}
+.fqchat .mq2 .tm{position:absolute;right:12px;bottom:5px;font:400 10px/1 'IBM Plex Mono',monospace;opacity:.6}
+.fqchat .typing{display:flex;gap:5px;padding:12px 16px}.fqchat .typing i{width:7px;height:7px;border-radius:50%;background:#111;opacity:.35;animation:fqtp 1s infinite}
+.fqchat .typing i:nth-child(2){animation-delay:.15s}.fqchat .typing i:nth-child(3){animation-delay:.3s}
+.fqchat .av{flex:none;width:34px;height:34px;border-radius:50%;object-fit:cover;object-position:50% 30%}
+.fqchat .av.cl{display:grid;place-items:center;background:#ececec}.fqchat .av.cl svg{width:18px;height:18px;fill:#2f3cff;shape-rendering:crispEdges}
+.fqchat .chips{display:flex;flex-wrap:wrap;gap:8px}
+.fqchat .chips button{font:400 13px/1.3 'IBM Plex Mono',monospace;padding:9px 14px;border-radius:999px;border:1px solid #111;background:transparent;color:inherit;cursor:pointer;text-align:left;transition:background .25s,color .25s,border-color .25s}
+.fqchat .chips button:hover,.fqchat .chips button.on{background:var(--qb);border-color:var(--qb);color:#fff}
+@keyframes fqpop{from{opacity:0;transform:translateY(12px) scale(.97)}}@keyframes fqtp{50%{opacity:1}}
+@media (max-width:760px){.fqchat .mq2{max-width:84%;font-size:14px}}`;
+    document.head.append(st);
+    const data = qs.map(d => [d.querySelector('summary').textContent, d.querySelector('p') ? d.querySelector('p').innerHTML : '']);
+    const box = document.createElement('div'); box.className = 'fqchat';
+    box.innerHTML = '<div class="msgs"></div><div class="chips"></div>';
+    qs[0].before(box); qs.forEach(d => d.remove());
+    const m = box.querySelector('.msgs'), ch = box.querySelector('.chips'); let tm;
+    const AV = '<img class="av" src="assets/kate-photo.webp" alt="">',
+      CL = '<span class="av cl"><svg viewBox="0 0 8 8"><path d="M3 1h2v1h1v2H5v1H3V4H2V2h1zM1 6h6v2H1z"/></svg></span>';
+    const row = (who, h) => '<div class="crow ' + who + '">' + (who === 'her' ? AV : '') + h + (who === 'me' ? CL : '') + '</div>';
+    const show = i => {
+      clearTimeout(tm); [...ch.children].forEach((b, j) => b.classList.toggle('on', j === i));
+      const d = new Date(), T = String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0');
+      m.innerHTML = row('me', '<div class="mq2 me">' + data[i][0] + '<span class="tm">' + T + ' ✓✓</span></div>') + row('her', '<div class="mq2 typing"><i></i><i></i><i></i></div>');
+      tm = setTimeout(() => { m.lastChild.querySelector('.mq2').outerHTML = '<div class="mq2 her">' + data[i][1] + '<span class="tm">' + T + '</span></div>' }, 900);
+    };
+    data.forEach(([q], i) => { const b = document.createElement('button'); b.type = 'button'; b.textContent = q; b.onclick = () => show(i); ch.append(b) });
+    show(0);
+  };
+  document.readyState === 'loading' ? addEventListener('DOMContentLoaded', go) : go();
+})();

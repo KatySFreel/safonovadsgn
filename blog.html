@@ -23,19 +23,46 @@ a.post:hover h2{color:var(--b)}a.post:hover{padding-left:12px}
 .chips img{width:14px;height:14px}.chips i{display:grid;place-items:center;min-width:14px;height:14px;padding:0 2px;border-radius:3px;background:#111;color:#fff;font:600 9px/1 'Inter Tight';font-style:normal}.chips i.cd{background:#2f3cff;font:600 8px/1 'IBM Plex Mono'}
 .ill{position:relative;aspect-ratio:16/8;margin:4vh 0}.ill canvas{position:absolute;inset:0;width:100%;height:100%}
 .lang{font-size:12px;color:#888;letter-spacing:.04em}.lang b{color:#111;font-weight:500}.lang a:hover{color:var(--b)}
+.bgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:48px 2vw;padding:6vh 2vw 10vh}
+.bc{display:block;min-width:0;color:inherit;text-decoration:none}
+.bc .lb{display:flex;justify-content:space-between;gap:8px;white-space:nowrap;padding:3px 6px;background:#efefef;font:400 11px/1.6 'IBM Plex Mono',monospace;text-transform:uppercase;transition:background .3s,color .3s}
+.bc .lb b{font-weight:400;opacity:.6}
+.bc:hover .lb{background:#2f3cff;color:#fff}
+.bc .pi{display:block;overflow:hidden;background:#f2f2f2;aspect-ratio:1.6}
+.bc .pi img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .5s cubic-bezier(.2,.7,.2,1)}
+.bc:hover .pi img{transform:scale(1.04)}
+.bc h2{margin-top:14px;font:500 26px/1.1 'Inter Tight';letter-spacing:-.035em;transition:color .3s;text-wrap:balance}
+.bc:hover h2{color:#2f3cff}
+.bc p{margin-top:10px;font-size:13px;color:#444;text-wrap:pretty}
+.bc em{display:flex;flex-wrap:wrap;gap:4px;margin-top:12px;font-style:normal}
+.bc em span{font-size:10px;color:#666;padding:3px 8px;box-shadow:inset 0 0 0 1px #e3e3e3;border-radius:999px}
+.bc em .dt{box-shadow:none;margin-left:auto;color:#999}
+@media (max-width:1000px){.bgrid{grid-template-columns:1fr 1fr}}
+@media (max-width:760px){.bgrid{grid-template-columns:1fr;padding:4vh 4vw 8vh;gap:40px}.bc h2{font-size:22px}.bside .xp b{flex-wrap:wrap;row-gap:4px;font-size:16px}.bside .xp b>span{white-space:nowrap}.bside .xp b>span:last-child{flex-basis:100%;color:#b8bdff}}
+.xp{display:block;margin:16px 0;padding:14px 16px;background:#111;color:#fff;text-decoration:none;transition:background .3s}.xp:hover{background:#2f3cff}.xp b{display:flex;justify-content:space-between;gap:10px;font:500 18px/1.1 'Inter Tight'}.xp small{display:block;margin-top:6px;font-size:11px;color:#aaa}.xp:hover small{color:#dfe2ff}.lead .xpl{grid-column:11/15;margin:18px 0 0}.bwrap{display:grid;grid-template-columns:repeat(14,1fr);column-gap:var(--gut);align-items:start;padding-top:2vh}
+.bside{grid-column:1/5;position:sticky;top:12vh}
+.bside h1{font:600 clamp(36px,3.6vw,58px)/.9 'Inter Tight';letter-spacing:-.06em;margin-bottom:2.4vh}
+.bside h1 sup{font:400 12px/1 'IBM Plex Mono';letter-spacing:0;color:#888;vertical-align:top;margin-left:6px}
+.bside .bd{font-size:12px;color:#555;margin-bottom:3vh;text-wrap:pretty}
+.bside .fg>span{display:block;font-size:11px;color:#888;text-transform:uppercase;margin-bottom:8px}
+.bside .fg div{display:flex;flex-wrap:wrap;gap:6px}
+.bside .fg button{border:0;cursor:pointer;padding:6px 11px;border-radius:999px;background:#fff;box-shadow:inset 0 0 0 1px #ddd;font:400 12px/1 'IBM Plex Mono';color:#111;transition:background .2s,color .2s,box-shadow .2s}
+.bside .fg button:hover{box-shadow:inset 0 0 0 1px #111}
+.bside .fg button.on{background:#111;color:#fff;box-shadow:none}
+.bside .fg button i{font-style:normal;opacity:.45}
+.bside .me{margin-top:4vh;padding-top:22px;background:radial-gradient(circle,rgba(17,17,17,.45) 1px,transparent 1.5px) 0 0/8px 4px repeat-x}
+.bside .au{display:flex;gap:12px;align-items:center;margin-bottom:14px}
+.bside .av{width:44px;height:44px;flex:none;background:repeating-conic-gradient(#2f3cff 0 25%,#fff 0 50%) 0 0/11px 11px}
+.bside .au b{display:block;font:500 14px/1.2 'Inter Tight'}
+.bside .au small{font-size:11px;color:#888}
+.bside .tg{display:flex;flex-direction:column;align-items:flex-start;gap:8px;margin:18px 0 0;padding:0}
+.bwrap .bgrid{grid-column:6/15;padding:0 0 10vh}
+.bc.hid{display:none}
+@media (max-width:1100px){.bwrap .bgrid{grid-template-columns:1fr 1fr;gap:40px var(--gut)}.bc h2{font-size:22px}.bside .xp b{flex-wrap:wrap;row-gap:4px;font-size:16px}.bside .xp b>span{white-space:nowrap}.bside .xp b>span:last-child{flex-basis:100%;color:#b8bdff}}
+@media (max-width:760px){.bwrap .bgrid{grid-template-columns:1fr;gap:40px}.bwrap{display:block}.bside{position:static;margin-bottom:5vh}.bside .me{display:none}.bside h1{font-size:44px}}
 </style></head><body>
 <div class="top"><a class="logo" href="index.html">safonovadsgn</a><nav><a href="index.html#works">работы</a><a href="index.html#services">услуги</a><a href="index.html#prices">цены</a><a href="index.html#about">обо мне</a><a href="index.html#contacts">контакты</a></nav><span class="tr"><span class="lang"><b>RU</b> / <a href="en-blog.html" hreflang="en" title="English version">EN</a></span><a class="btn" data-tg>Обсудить задачу →</a></span></div>
 
-<div class="lead"><h1 class="h1">Блог</h1><p>Пишу о&nbsp;том, с&nbsp;чем сталкиваюсь в&nbsp;работе: макеты, вёрстка, платформы, сроки и&nbsp;деньги. Коротко и&nbsp;по&nbsp;делу.</p></div>
-
-<div class="ill" id="ill"></div>
-<main class="list">
- <a class="post" href="blog-maket-k-verstke.html"><span class="n">01</span><h2>Как подготовить макет к&nbsp;вёрстке, чтобы сайт совпал с&nbsp;Figma</h2><p>Чек-лист из&nbsp;10 пунктов: сетка, стили, состояния, адаптив.</p><span class="m">18 декабря 2026<br>6 мин</span></a>
- <a class="post" href="blog-tilda-ili-kod.html"><span class="n">02</span><h2>Tilda или код: что выбрать для сайта</h2><p>Когда конструктора хватает, а&nbsp;когда лучше писать с&nbsp;нуля.</p><span class="m">18 декабря 2026<br>5 мин</span></a>
- <a class="post" href="blog-stoimost-sajta.html"><span class="n">03</span><h2>Из&nbsp;чего складывается стоимость сайта</h2><p>Разбираю КП по&nbsp;строчкам.</p><span class="m">18 декабря 2026<br>6 мин</span></a>
-</main>
-
-<div class="tg"><a class="btn btn--ghost" href="https://t.me/designshkatulka" target="_blank" rel="noopener">«Дизайн-шкатулка» в&nbsp;Telegram ↗</a><span class="pen">там — короткие заметки</span></div>
-
-<div class="foot"></div><script src="site.js"></script><script>pixArt(document.getElementById('ill'),7)</script>
-<script src="tg.js"></script><script src="menu.js"></script><script src="fx.js" defer></script><script src="analytics.js" defer></script></body></html>
+<div class="bwrap"><aside class="bside"><h1>Блог<sup>3</sup></h1><p class="bd">Пишу о&nbsp;том, с&nbsp;чем сталкиваюсь в&nbsp;работе: макеты, вёрстка, платформы, сроки и&nbsp;деньги. Коротко и&nbsp;по&nbsp;делу.</p><div class="fg"><span>темы</span><div id="bf"><button class="on" data-v="">все <i>3</i></button><button data-v="макеты и вёрстка">макеты и вёрстка <i>1</i></button><button data-v="платформы">платформы <i>1</i></button><button data-v="цены и сроки">цены и сроки <i>1</i></button></div></div><div class="me"><div class="au"><div class="av"></div><div><b>Екатерина Сафонова</b><small>веб-дизайнер и&nbsp;фронтенд-разработчик</small></div></div><a class="xp" data-xp href="#"><b><span>Сайт за&nbsp;2&nbsp;дня<em class="xtag">новинка</em><i class="nfo2">i</i></span><span>25 тыс. ₽</span></b><small>день — согласуем, день — делаем и&nbsp;запускаем; уникальный дизайн</small></a><div class="tg"><a class="btn btn--ghost" href="https://t.me/designshkatulka" target="_blank" rel="noopener">«Дизайн-шкатулка» в&nbsp;Telegram ↗</a><span class="pen">там — короткие заметки</span></div></div></aside><main class="bgrid"><a class="bc" data-t="макеты и вёрстка" href="blog-maket-k-verstke.html"><span class="lb"><span>01 · 6 мин</span><b>статья →</b></span><span class="pi"><img src="assets/blog/maket.svg" alt="" loading="lazy"></span><h2>Как подготовить макет к&nbsp;вёрстке, чтобы сайт совпал с&nbsp;Figma</h2><p>Чек-лист из&nbsp;10 пунктов: сетка, стили, состояния, адаптив.</p><em><span>макет</span><span>вёрстка</span><span class="dt">18 декабря 2026</span></em></a><a class="bc" data-t="платформы" href="blog-tilda-ili-kod.html"><span class="lb"><span>02 · 5 мин</span><b>статья →</b></span><span class="pi"><img src="assets/blog/tilda.svg" alt="" loading="lazy"></span><h2>Tilda или код: что выбрать для сайта</h2><p>Когда конструктора хватает, а&nbsp;когда лучше писать с&nbsp;нуля.</p><em><span>Tilda</span><span>код</span><span class="dt">18 декабря 2026</span></em></a><a class="bc" data-t="цены и сроки" href="blog-stoimost-sajta.html"><span class="lb"><span>03 · 6 мин</span><b>статья →</b></span><span class="pi"><img src="assets/blog/cost.svg" alt="" loading="lazy"></span><h2>Из&nbsp;чего складывается стоимость сайта</h2><p>Разбираю КП по&nbsp;строчкам.</p><em><span>цены</span><span>КП</span><span class="dt">18 декабря 2026</span></em></a></main></div>
+<div class="foot"></div><script src="site.js"></script>
+<script>(()=>{const b=document.getElementById('bf'),cs=[...document.querySelectorAll('.bc')],n=document.querySelector('.bside sup');b.addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return;b.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===t));let k=0;cs.forEach(c=>{const ok=!t.dataset.v||c.dataset.t===t.dataset.v;c.classList.toggle('hid',!ok);k+=ok});n.textContent=k})})()</script><script src="tg.js"></script><script src="menu.js"></script><script src="fx.js" defer></script><script src="analytics.js" defer></script></body></html>
