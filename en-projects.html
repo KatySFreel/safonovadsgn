@@ -30,16 +30,16 @@
 .cd .pi img.nt{transform:scale(1.32);object-position:center}.cd:hover .pi img{transform:scale(1.04)}.cd:hover .pi img.nt{transform:scale(1.36)}
 .cd .pi.art{background:#f4f4f4}.cd .pi canvas{position:absolute;inset:0;width:100%;height:100%;transition:opacity .15s}
 .cd p{margin-top:8px;font-size:12px;color:#333;text-wrap:pretty}.cd em{display:flex;flex-wrap:wrap;gap:4px;margin-top:8px;font-style:normal}.cd em span{display:inline-flex;align-items:center;gap:5px;font-size:10px;color:#666;padding:3px 7px 3px 5px;box-shadow:inset 0 0 0 1px #e3e3e3;border-radius:999px}.cd em img{width:11px;height:11px}.cd em svg{width:11px;height:11px}
-.empty{grid-column:1/-1;color:#888;display:none}.fbt{display:none;align-items:center;gap:6px;border:0;border-radius:999px;background:#111;color:#fff;padding:8px 14px;font:400 12px/1 'IBM Plex Mono';cursor:pointer}
+.empty{grid-column:1/-1;color:#888;display:none}.chv{width:6px;height:6px;border:solid currentColor;border-width:0 1.5px 1.5px 0;transform:translateY(-2px) rotate(45deg);transition:transform .35s}.side.open .chv{transform:translateY(1px) rotate(225deg)}.fpg{position:absolute;overflow:hidden;display:grid;grid-template-columns:repeat(12,1fr);z-index:5;pointer-events:none}.fpg i{background:#2f3cff;transform:scale(1.05)}.fbt{display:none;align-items:center;gap:8px;line-height:1;border:0;border-radius:999px;background:#111;color:#fff;padding:8px 14px;font:400 12px/1 'IBM Plex Mono';cursor:pointer}
 @media (max-width:1100px){.side{grid-column:1/6}.cat{grid-column:7/15;grid-template-columns:1fr 1fr}}
-@media (max-width:760px){body{overflow-x:clip}.wrap{display:block}.side{position:sticky;top:0;z-index:40;max-height:90vh;overflow:auto;margin:0 -4vw 4vh;padding:calc(2vh + 50px) 4vw 10px;background:rgba(255,255,255,.96);backdrop-filter:blur(6px)}.side h1{font-size:30px;margin:0;display:flex;align-items:center;justify-content:space-between}.side .fg{display:none}.side.open .fg{display:block}.side.open h1{margin-bottom:2vh}.fbt{display:inline-flex!important}.side .fg div{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-right:0}.side .fg div::-webkit-scrollbar{display:none}.fg button{flex:none}
+@media (max-width:760px){body{overflow-x:clip}.wrap{display:block}.side{position:sticky;top:0;z-index:40;max-height:90vh;overflow:auto;margin:0 -4vw 4vh;padding:72px 4vw 10px;margin-top:calc(-1*var(--sp,0px))!important;background:rgba(255,255,255,.96);backdrop-filter:blur(6px)}.side h1{font-size:30px;margin:0;display:flex;align-items:center;justify-content:space-between}.side .fg{display:none}.side.open .fg{display:block}.side.open h1{margin-bottom:2vh}.fbt{display:inline-flex!important}.side .fg div{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-right:0}.side .fg div::-webkit-scrollbar{display:none}.fg button{flex:none}
  .me{display:none}.cat{grid-template-columns:repeat(2,minmax(0,1fr));gap:5vh 12px}.cd .lb>span{overflow:hidden;text-overflow:ellipsis}.cd .lb b{display:none}.cd p{display:none}}
 </style></head><body>
 <div class="top"><a class="logo" href="en.html">safonovadsgn</a><nav><a href="en.html#works" class="on">work</a><a href="en.html#services">services</a><a href="en.html#prices">prices</a><a href="en.html#about">about</a><a href="en.html#contacts">contacts</a></nav><span class="tr"><span class="lang"><a href="projects.html" hreflang="ru" title="Russian version">RU</a> / <b>EN</b></span><a class="btn" data-tg>Discuss your project →</a></span></div>
 
 <div class="wrap">
 <aside class="side">
- <h1><span>All projects<sup id="cnt"></sup></span><button class="fbt" type="button" onclick="this.closest('.side').classList.toggle('open')">filters ⌄</button></h1>
+ <h1><span>All projects<sup id="cnt"></sup></span><button class="fbt" type="button" onclick="fOpen(this)">filters<i class="chv"></i></button></h1>
  <div class="fg" data-k="r"><span>what I did</span><div></div></div>
  <div class="fg" data-k="p"><span>built with</span><div></div></div>
  <div class="fg" data-k="y"><span>site type</span><div></div></div>
@@ -71,7 +71,7 @@ const I={
 const P=[
  ['Udachny Village','Cottage village website: 30+ pages in 17 days, admin panel, amoCRM, SEO.','pj2/udachniy.jpg','en-case-udachniy.html','case',['build'],'Code','multi-page'],
  ['Acquire','International digital agency website: structure, UI/UX, WordPress.','pj2/acqcover.jpg','en-case-acquire.html','case',['design','build'],'WordPress','multi-page'],
- ['Morncoffee','Sober Rave Coffee shop: idea, identity, design and development.','pj2/morn.jpg','en-case-morncoffee.html','case',['design','build'],'Code','landing page'],
+ ['Morncoffee','Sober Rave Coffee shop: idea, identity, design and development. 2 awards.','pj2/morn.jpg','en-case-morncoffee.html','case',['design','build'],'Code','landing page'],
  ['Alekhin’s Home','Real estate agency in Batumi.','pj2/alekhins.jpg','https://alekhins-home.com/','site',['design','build'],'Tilda','multi-page'],
  ['Stephen King','A longread about Stephen King.','pj/king.jpg','https://stephenking-site.tilda.ws/','site',['design','build'],'Tilda','landing page'],
  ['SA Adventures','Tours to South Africa website.','shots/south-african.jpg','https://south-african-adventures.tilda.ws/','site',['design','build'],'Tilda','landing page'],
@@ -94,7 +94,7 @@ const P=[
  ['Catalyst','Event agency: home page and AI visuals.','pj2/catalyst.jpg','https://catalystrussia.ru/','site',['design'],'','landing page'],
  ['Sovere','Online store design.','pj2/sovere.jpg','https://www.behance.net/gallery/212905401/SOVERE-Online-Store-Design','Behance',['design'],'','multi-page'],
  ['Cat cattery','Website design for a cat cattery.','pj2/cattery.jpg','https://www.behance.net/gallery/219458263/Website-design-for-a-cats-cattery','Behance',['design'],'','landing page'],
- ['Vip-Gid Turkey','Link-in-bio page for a Turkey tour guide — designed in 4 days.','','','',['design'],'','landing page'],
+ ['Vip-Gid Turkey','Taplink page for a Turkey tour guide — designed in 4 days.','pj2/vipgid.jpg','https://vipgidistanbul.taplink.ws/','site',['design'],'','landing page'],
 ];
 const C=document.getElementById('cat'),TAG={'case':'case →','site':'site ↗','Behance':'Behance ↗','Instagram':'Instagram* ↗'},chip=v=>`<span>${I[v]||''}${v}</span>`;
 C.innerHTML=P.map(([n,d,im,u,t,rs,pl,ty],i)=>{const ext=u&&!u.startsWith('case-'),tag=u?'a':'div',href=u?` href="${u}"${ext?' target="_blank" rel="noopener"':''}`:'';
@@ -118,4 +118,6 @@ function pix(w){const img=w.querySelector('img');const cv=document.createElement
  img.complete&&img.naturalWidth?go():img.addEventListener('load',go,{once:true})}
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){pix(e.target.querySelector('.pi'));io.unobserve(e.target)}}),{threshold:.15});
 cards.forEach(c=>{const p=c.querySelector('.pi');if(p.classList.contains('art')){addEventListener('load',()=>window.pixArt&&pixArt(p,+p.dataset.s))}else io.observe(c)});
-</script><script src="site.js"></script><script src="tg.js"></script><script src="menu.js"></script></body></html>
+</script><script src="site.js"></script><script src="tg.js"></script><script src="menu.js"></script><script>function fOpen(b){const sd=b.closest('.side'),o=sd.classList.toggle('open');if(!o)return;const h=sd.querySelector('h1'),y=h.offsetTop+h.offsetHeight,p=document.createElement('div');p.className='fpg';p.style.inset=y+'px 0 0';const n=12*Math.ceil((sd.scrollHeight-y)/(innerWidth/12));p.innerHTML='<i></i>'.repeat(n);p.style.gridAutoRows=(innerWidth/12)+'px';sd.appendChild(p);[...p.children].sort(()=>Math.random()-.5).forEach((x,i,a)=>setTimeout(()=>x.style.opacity=0,120+i/a.length*650));setTimeout(()=>p.remove(),850)}
+if(innerWidth<761){const sd=document.querySelector('.side');if(sd){const t=sd.getBoundingClientRect().top+scrollY;sd.style.setProperty('--sp',Math.max(0,t-10)+'px')}}</script>
+<script src="analytics.js" defer></script></body></html>

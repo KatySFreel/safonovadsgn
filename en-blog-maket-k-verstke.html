@@ -82,9 +82,9 @@ article{display:grid;grid-template-columns:repeat(14,1fr);column-gap:var(--gut)}
  </div>
 </article>
 <section class="rel"><h2>Read next</h2><div class="rg">
- <a href="en-blog.html" ><span class="lb">02 · soon</span><div class="cv" id="cv1"></div><b>Tilda or code: what to choose for your website</b></a>
- <a href="en-blog.html" ><span class="lb">03 · soon</span><div class="cv" id="cv2"></div><b>What a website’s price is made of</b></a>
- <a href="en-projects.html" ><span class="lb">work</span><div class="cv" id="cv3"></div><b>Projects built with this checklist →</b></a></div></section>
+ <a href="en-blog-tilda-ili-kod.html" data-case><span class="lb">02 · article</span><div class="cv" id="cv1"></div><b>Tilda or code: what to choose for your website</b></a>
+ <a href="en-blog-stoimost-sajta.html" data-case><span class="lb">03 · article</span><div class="cv" id="cv2"></div><b>What makes up the cost of a website</b></a>
+ <a href="en-projects.html" data-case><span class="lb">work</span><div class="cv" id="cv3"></div><b>Projects where I applied this →</b></a></div></section>
 <div class="foot"></div><script src="site.js"></script><script>pixArt(document.getElementById('ill'),3);pixArt(document.getElementById('ca'),11);[5,9,13].forEach((k,i)=>pixArt(document.getElementById('cv'+(i+1)),k))</script>
 <script>
 // точки-навигация по разделам статьи, как в кейсах
@@ -93,4 +93,4 @@ article{display:grid;grid-template-columns:repeat(14,1fr);column-gap:var(--gut)}
  as.forEach((a,i)=>a.onclick=()=>scrollTo({top:hs[i].getBoundingClientRect().top+scrollY-innerHeight*.2,behavior:'smooth'}));
  const ft=document.querySelector('.sfoot');(function f(){let k=0;hs.forEach((h,i)=>{if(h.getBoundingClientRect().top<innerHeight*.45)k=i});as.forEach((a,i)=>a.classList.toggle('on',i===k));
   n.style.opacity=ft&&ft.getBoundingClientRect().top<innerHeight*.6?0:1;requestAnimationFrame(f)})()})();
-</script><script src="tg.js"></script><script src="menu.js"></script></body></html>
+</script><script src="tg.js"></script><script src="menu.js"></script><script src="analytics.js" defer></script></body></html>

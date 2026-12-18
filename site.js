@@ -1,9 +1,9 @@
 // общее для внутренних страниц: футер как на главной, сетка по Cmd/Ctrl+G, кнопки в Telegram, пиксельная иллюстрация
 (() => {
   const A = 'assets/', EN = document.documentElement.lang === 'en', P = EN ? 'en-' : '';
-  const SHOTS = ['pj2/triplep.jpg', 'pj2/udachniy.jpg', 'pj2/acqcover.jpg', 'mc/b8.webp', 'pj2/cattery.jpg', 'pj2/tdgromko.jpg', 'pj2/woodslab.jpg', 'pj2/cassiopea.jpg', 'mc/b4.webp', 'pj2/morn.jpg', 'pj2/catalyst.jpg', 'pj2/claypaky.jpg', 'pj2/alekhins.jpg', 'pj2/sovere.jpg'];
+  const SHOTS = ['pj2/udachniy.jpg', 'pin/w21.jpg', 'pj2/acqcover.jpg', 'pin/w2.jpg', 'pj2/morn.jpg', 'pin/w26.jpg', 'pj2/alekhins.jpg', 'pin/w9.jpg', 'pj2/claypaky.jpg', 'pin/w11.jpg', 'pj2/woodslab.jpg', 'pin/w27.jpg', 'pj2/catalyst.jpg', 'pin/w46.jpg', 'pj2/sovere.jpg', 'pin/w31.jpg', 'mc/b8.webp', 'pin/w13.jpg', 'pj2/tdgromko.jpg', 'pin/w29.jpg', 'pin/w43.jpg', 'pin/w3.jpg', 'pin/w1.jpg', 'pin/w14.jpg'];
   document.head.insertAdjacentHTML('beforeend', `<style>
-.sfoot{position:relative;height:100vh;margin:16vh calc(-1*var(--m)) -8vh;background:#111;color:#fff;overflow:hidden;display:flex;flex-direction:column;justify-content:center;text-align:center;padding:0 2vw}
+.sfoot{position:relative;height:100vh;margin:16vh calc(50% - 50vw) -8vh;background:#111;color:#fff;overflow:hidden;display:flex;flex-direction:column;justify-content:center;text-align:center;padding:0 2vw}
 .sfoot::after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(circle,rgba(255,255,255,.2) 1px,transparent 1.5px) calc(100vw/-28) calc(100vh/-24)/calc(100vw/14) calc(100vh/12) fixed}
 .sfoot .bg{font:800 25vw/.8 'Inter Tight';letter-spacing:-.065em;color:#fff;filter:url(#sfmelt) blur(9px);opacity:.92;margin:0 -2vw;position:relative;z-index:1;pointer-events:none;user-select:none}
 .sfoot .fc{position:absolute;z-index:3;width:7vw;display:block}.sfoot .fc span{display:block;aspect-ratio:1.6;overflow:hidden;background:#222}.sfoot .fc img{width:100%;height:100%;object-fit:cover;object-position:top;transition:opacity .38s,transform .5s}.sfoot .fc:hover img{transform:scale(1.06)}
@@ -23,8 +23,9 @@
   (document.querySelector('.foot') || document.body.lastElementChild).before(f);
   document.querySelector('body > .foot')?.remove();
   // карточки плывут рядами и меняются
-  const fc = [...f.querySelectorAll('.fc')], rows = innerWidth < 761 ? [8, 20, 70, 82] : [10, 22, 37, 52, 72];
+  const fc = [...f.querySelectorAll('.fc')], rows = innerWidth < 761 ? [11, 23, 66] : [10, 22, 37, 52, 72];
   const it = fc.map((x, i) => { const r = i % rows.length; x.style.top = rows[r] + '%'; return { x, img: x.querySelector('img'), p: (i * 37) % 116 - 12, v: (.02 + r * .005) * (r % 2 ? 1 : -1) } });
+  if (innerWidth < 761) { const rl = () => { const e = f.getBoundingClientRect(), Y = el => el ? el.getBoundingClientRect() : null, bg = Y(f.querySelector('.bg')), ln = Y(f.querySelector('.ln')), ft = Y(f.querySelector('.ft')); if (!bg || !ln || !ft) return; const h = innerWidth * .22 / 1.6, ys = []; [[70, bg.top - e.top - 8], [ln.bottom - e.top + 18, ft.top - e.top - 14]].forEach(([p, q]) => { const n = Math.max(0, Math.min(2, Math.floor((q - p) / (h + 14)))); for (let r = 0; r < n; r++) ys.push(p + r * (h + 14) + (q - p - n * (h + 14)) / 2) }); it.forEach((o, i) => { o.x.style.display = ys.length ? '' : 'none'; if (ys.length) o.x.style.top = ys[i % ys.length] + 'px' }) }; rl(); addEventListener('load', rl); addEventListener('resize', rl) }
   const swap = c => { const used = new Set(it.map(o => o.img.getAttribute('src'))); const free = SHOTS.map(n => A + n).filter(p => !used.has(p)); if (!free.length) return; c.img.style.opacity = 0; setTimeout(() => { c.img.src = free[Math.random() * free.length | 0]; c.img.onload = () => c.img.style.opacity = 1 }, 380) };
   (function loop() { const r = f.getBoundingClientRect(); if (r.top < innerHeight && r.bottom > 0) it.forEach(c => { c.p += c.v; if (c.p < -12) { c.p = 104; swap(c) } if (c.p > 104) { c.p = -12; swap(c) } c.x.style.left = c.p.toFixed(2) + 'vw' }); requestAnimationFrame(loop) })();
   // кнопки → Telegram

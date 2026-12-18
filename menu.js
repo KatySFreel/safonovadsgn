@@ -3,8 +3,8 @@
   const top = document.querySelector('.top'), nav = top && top.querySelector('nav'); if (!nav) return;
   const EN = document.documentElement.lang === 'en';
   const st = document.createElement('style');
-  st.textContent = `.mb{display:none}
-@media (max-width:760px){.top .lang{display:none!important}.mb{display:grid;place-items:center;width:38px;height:38px;border:0;border-radius:50%;background:#fff;color:#111;cursor:pointer;margin-left:8px;position:relative;z-index:2}
+  st.textContent = `.mb,#mm{display:none!important}
+@media (max-width:760px){#mm{display:block!important}.top .lang{display:none!important}.top .tr{gap:6px!important}.top .tr .btn{height:38px;padding:0 14px!important;font-size:12px!important;display:inline-flex;align-items:center}.mb{display:grid!important;place-items:center;width:38px;height:38px;border:0;border-radius:50%;background:#fff;color:#111;cursor:pointer;margin-left:0;position:relative;z-index:2}
 .mb i{display:flex;gap:3px}.mb i b{width:4px;height:4px;border-radius:50%;background:currentColor}
 .top .tr,.top>.btn{display:flex;align-items:center}
 #mm{position:fixed;inset:0;z-index:9500;pointer-events:none}
@@ -24,9 +24,10 @@
   m.innerHTML = `<div class="mpg">${'<i></i>'.repeat(8 * R)}</div><button class="cl" aria-label="${EN ? 'Close' : 'Закрыть'}">×</button><nav>${items.map((x, i) => `<a href="${x.getAttribute('href') || '#'}" data-i="${i}" style="transition-delay:${.05 * i}s">${x.textContent}</a>`).join('')}</nav>
   <div class="ft"><a data-tg>Telegram →</a><a href="https://wa.me/79992209371" target="_blank" rel="noopener">WhatsApp*</a>${(() => { const l = top.querySelector('.lang a'); return l ? `<a href="${l.getAttribute('href')}">${l.textContent}</a>` : '' })()}</div>`;
   document.body.append(m);
-  const cs = [...m.querySelectorAll('.mpg i')].sort(() => Math.random() - .5);
+  let cs = [];
+  const fill = () => { const g = m.querySelector('.mpg'), n = 8 * (Math.ceil(innerHeight / (innerWidth / 8)) + 1); if (g.children.length !== n) g.innerHTML = '<i></i>'.repeat(n); cs = [...g.children].sort(() => Math.random() - .5) };
   let on = false;
-  const open = () => { on = true; cs.forEach((x, i) => setTimeout(() => x.classList.add('on'), i / cs.length * 380)); setTimeout(() => m.classList.add('on'), 360) };
+  const open = () => { on = true; fill(); cs.forEach((x, i) => setTimeout(() => x.classList.add('on'), i / cs.length * 380)); setTimeout(() => m.classList.add('on'), 360) };
   const close = (fn) => { on = false; m.classList.remove('on'); cs.forEach((x, i) => setTimeout(() => x.classList.remove('on'), 120 + i / cs.length * 380)); if (fn) setTimeout(fn, 200) };
   b.addEventListener('click', () => on ? close() : open());
   m.querySelector('.cl').addEventListener('click', () => close());

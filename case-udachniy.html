@@ -131,15 +131,18 @@ p,small,dd,li,.mut,h1,h2,h3{text-wrap:pretty}.door p,.cdesc p,.hook p,.ms p{text
 .stack{display:flex;flex-wrap:wrap;gap:6px}.stack span{display:inline-flex;align-items:center;gap:6px;padding:6px 10px 6px 7px;border-radius:999px;box-shadow:inset 0 0 0 1px #e2e2e2;font-size:12px;background:#fff}
 .stack img{width:14px;height:14px}.stack i{display:grid;place-items:center;width:14px;height:14px;border-radius:3px;background:#111;color:#fff;font:600 9px/1 'Inter Tight';font-style:normal}
 .tools span{display:inline-flex;align-items:center;gap:8px}.tools span img{width:16px;height:16px}.tools span i{display:grid;place-items:center;width:16px;height:16px;border-radius:3px;background:#111;color:#fff;font:600 10px/1 'Inter Tight';font-style:normal}
-.next{display:block;height:200vh;background:#fff radial-gradient(circle,rgba(17,17,17,.13) 1px,transparent 1.5px) calc(100vw/-28) calc(100vh/-24)/calc(100vw/14) calc(100vh/12) fixed;color:#111;position:relative}
+:root{--m:2vw;--gut:20px;--col:calc((100vw - 2*var(--m) - 13*var(--gut))/14)}
+.next{display:block;height:220vh;background:#fff radial-gradient(circle,rgba(17,17,17,.13) 1px,transparent 1.5px) calc(100vw/-28) calc(100vh/-24)/calc(100vw/14) calc(100vh/12) fixed;color:#111;position:relative}
 .next .ns{position:sticky;top:0;height:100vh;overflow:hidden;padding:13vh 2vw 0}
 .next small{color:#888;display:block;margin-top:10px}
-.next .bar{position:absolute;left:2vw;right:2vw;top:9vh;height:2px;background:#e5e5e5}.next .bar i{display:block;height:100%;width:calc(var(--q,0)*100%);background:#2f3cff}
-.wk a{position:absolute;display:block;width:calc((100vw - 4vw + 20px)/14*2 - 20px);will-change:transform,opacity}
+.wk a{position:absolute;display:block;width:calc(2*var(--col) + var(--gut));transition:filter .3s}
 .wk .nl{display:block;padding:3px 6px;background:#efefef;font-size:11px;text-transform:uppercase;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.wk a.nx .nl{background:#2f3cff;color:#fff}.wk .nimg{aspect-ratio:1.5;overflow:hidden;background:#eee}.wk img{width:100%;height:100%;object-fit:cover;object-position:top;display:block}
+.wk a.nx .nl{background:#2f3cff;color:#fff}.wk .nimg{position:relative;aspect-ratio:1.5;overflow:hidden;background:#eee}.wk img{width:100%;height:100%;object-fit:cover;object-position:top;display:block}
 .wk em{display:block;font-style:normal;font-size:11px;color:#888;margin-top:6px}
-@media (max-width:760px){.wk a{width:40vw}}
+.wk .npx{position:absolute;inset:0;display:grid;grid-template-columns:repeat(10,1fr);grid-template-rows:repeat(7,1fr)}.wk .npx i{background:#2f3cff;opacity:0;transform:scale(1.06)}.wk .npx i.on{opacity:1}
+@media (max-width:760px){.wk a{width:44vw}}
+.cover{height:auto!important;aspect-ratio:1.6}
+@media (max-width:760px){.pst .big{top:0!important;margin-top:3vh!important}.pst{padding-top:3vh!important}.days{margin-top:28vh!important}.days i{width:11px!important;height:11px!important}.ms{bottom:calc(8vh + 56px)!important}.ms p{font-size:13px!important}}
 </style></head><body>
 <svg width="0" height="0" style="position:absolute"><filter id="pencil" x="-10%" y="-10%" width="120%" height="120%"><feTurbulence type="fractalNoise" baseFrequency="1.4" numOctaves="2" seed="3" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="1.6" result="d"/><feColorMatrix in="n" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -1.6 1.5" result="grain"/><feComposite in="d" in2="grain" operator="in"/></filter></svg>
 <div class="top"><a class="logo" href="index.html">safonovadsgn</a><nav><a href="index.html#works">работы</a><a href="index.html#services">услуги</a><a href="index.html#prices">цены</a><a href="index.html#about">обо мне</a><a href="index.html#contacts">контакты</a></nav><span class="tr"><span class="lang"><b>RU</b> / <a href="en-case-udachniy.html" hreflang="en" title="English version">EN</a></span><a class="btn btn--sm" data-tg>Обсудить задачу →</a></span></div>
@@ -199,7 +202,7 @@ p,small,dd,li,.mut,h1,h2,h3{text-wrap:pretty}.door p,.cdesc p,.hook p,.ms p{text
 
 <section class="sec g"><p class="quote rv">«Сегодня помощница уже поменяла схемы и&nbsp;информацию о&nbsp;домах. В&nbsp;остальном всё, очень красивый сайт.»<small>заказчица проекта, из&nbsp;переписки в&nbsp;Telegram</small></p></section>
 
-<section class="next" id="next" data-href="case-acquire.html"><div class="ns"><div class="bar"><i></i></div><h2 class="h2">Работы</h2><small>Следующий кейс — листайте дальше ↓</small><div class="wk" id="wk"></div></div></section>
+<section class="next" id="next" data-href="case-acquire.html"><div class="ns"><h2 class="h2">Работы</h2><small>Следующий кейс — листайте дальше ↓</small><div class="wk" id="wk"></div></div></section>
 <div class="foot"><span>© 2026 safonovadsgn</span><a href="index.html">все работы ↑</a></div>
 
 <script>
@@ -228,18 +231,19 @@ const dots=$$('#days i'),ms=$$('.ms[data-d]'),proc=$('#proc');let last=-1;
 (()=>{const T0=performance.now();(function w(now){const cu=$('.ms.cur');if(cu){const cx=+cu.dataset.d,t=(now-T0)/1000;
  dots.forEach((d,i)=>{const g=Math.exp(-((i-cx)**2)/9),y=-(innerWidth<761?22:92)*g-(innerWidth<761?4:9)*g*Math.sin(t*2.6-i*.8);d._y=(d._y||0)+(y-(d._y||0))*.12;d.style.translate=`0 ${d._y.toFixed(1)}px`});
  ms.forEach(m=>{const g=Math.exp(-((+m.dataset.d-cx)**2)/9);m._y=(m._y||0)+(-(innerWidth<761?22:92)*g-(m._y||0))*.12;m.style.setProperty('--wy',m._y.toFixed(1)+'px')})}requestAnimationFrame(w)})(T0)})();
-// следующий кейс: сетка работ, остальные тают, следующий выезжает на нас и мы «падаем» в него
-(()=>{const n=$('#next'),wk=$('#wk'),W=[['001 Удачный посёлок','pj2/udachniy.jpg','case-udachniy.html','разработка по макетам'],['002 Acquire','pj2/acqcover.jpg','case-acquire.html','UI/UX-дизайн и разработка'],['003 Morncoffee','pj2/morn.jpg','case-morncoffee.html','идея, дизайн и разработка'],['004 Alekhin’s Home','pj2/alekhins.jpg','',''],['005 Стивен Кинг','pj/king.jpg','',''],['006 SA Adventures','shots/south-african.jpg','',''],['007 ClayPaky Россия','pj2/claypaky.jpg','',''],['008 Торговый дом Громко','pj2/tdgromko.jpg','','']],cur=location.pathname.split('/').pop().replace(/^en-/,''),nx=n.dataset.href.replace(/^en-/,'');
- const S=[[1,30],[4,60],[7.5,24],[10.5,54],[0.3,64],[12,30],[3.5,26]],M=innerWidth<761,col=(innerWidth*.96+20)/14;
- const list=W.filter(w=>w[2]!==nx).slice(0,M?4:7),N=W.find(w=>w[2]===nx);let h='';
- list.forEach((w,i)=>{const c=S[i][0],t=S[i][1];h+=`<a style="left:${M?(i%2?54:4):(2+c*col/innerWidth*100)}vw;top:${M?(i<2?30:72):t}vh" class="${w[2]===cur?'cu':''}"><span class="nl">${w[0]}</span><div class="nimg"><img src="assets/${w[1]}" alt="" loading="lazy"></div></a>`});
- h+=`<a class="nx" href="${n.dataset.href}" style="left:${M?30:43}vw;top:${M?50:42}vh"><span class="nl">${N[0]} →</span><div class="nimg"><img src="assets/${N[1]}" alt="${N[0]}"></div><em>${N[3]}</em></a>`;wk.innerHTML=h;
- const A=$$('#wk a:not(.nx)'),X=$('#wk .nx'),hd=n.querySelector('.h2'),sm=n.querySelector('small');let done=0;
- (function f(){const r=n.getBoundingClientRect(),q=cl(-r.top/(r.height-innerHeight));n.style.setProperty('--q',q);
-  A.forEach(a=>a.style.opacity=cl(1-q*(a.classList.contains('cu')?5:2.6)));hd.style.opacity=sm.style.opacity=cl(1-q*3);X.querySelector('em').style.opacity=cl(1-q*4);
-  const im=X.querySelector('.nimg'),k=cl((q-.12)/.88),e=k*k*(3-2*k),w=im.offsetWidth,hh=im.offsetHeight,cx=X.offsetLeft+w/2,cy=X.offsetTop+im.offsetTop+hh/2,Sc=Math.max(innerWidth/w,innerHeight/hh)*1.12;
-  X.style.transformOrigin=`50% ${im.offsetTop+hh/2}px`;X.style.transform=`translate(${(innerWidth/2-cx)*e}px,${(innerHeight/2-cy)*e}px) scale(${1+(Sc-1)*e})`;
-  if(q>=.995&&!done){done=1;const cs=$$('#pxo i');cs.sort(()=>Math.random()-.5).forEach((x,i)=>setTimeout(()=>x.classList.remove('off'),i/cs.length*520));setTimeout(()=>location.href=n.dataset.href,640)}
+// следующий кейс: сетка работ как на главной, остальные гаснут, следующий заполняется синими пикселями → переход
+(()=>{const n=$('#next'),wk=$('#wk'),W=[['001 Удачный посёлок','pj2/udachniy.jpg','case-udachniy.html','разработка по макетам'],['002 Acquire','pj2/acqcover.jpg','case-acquire.html','UI/UX-дизайн и разработка'],['003 Morncoffee','pj2/morn.jpg','case-morncoffee.html','идея, дизайн и разработка'],['004 Alekhin’s Home','pj2/alekhins.jpg','',''],['005 Стивен Кинг','pj/king.jpg','',''],['006 SA Adventures','shots/south-african.jpg','',''],['007 ClayPaky Россия','pj2/claypaky.jpg','',''],['008 Торговый дом Громко','pj2/tdgromko.jpg','',''],['009 Woodslab','pj2/woodslab.jpg','',''],['010 Catalyst','pj2/catalyst.jpg','',''],['011 Sovere','pj2/sovere.jpg','',''],['012 E-dictum','pj2/edictum.jpg','',''],['013 Skillbox','pj2/skillbox.jpg','','']],cur=location.pathname.split('/').pop().replace(/^en-/,''),nx=n.dataset.href.replace(/^en-/,'');
+ const M=innerWidth<761,st=parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--col'))||0;
+ const P=M?[[0,30],[1,30],[0,72],[1,72]]:[[1,30],[3,30],[6,30],[0,51],[2,51],[4,51],[6,51],[1,72],[3,72],[5,72]],NP=M?[.5,51]:[5,30];
+ const list=W.filter(w=>w[2]!==nx).slice(0,P.length),N=W.find(w=>w[2]===nx);let h='';
+ const L=c=>M?`${4+c*48}vw`:`calc(var(--m) + ${2*c}*(var(--col) + var(--gut)))`;
+ list.forEach((w,i)=>{h+=`<a style="left:${L(P[i][0])};top:${P[i][1]}vh" class="${w[2]===cur?'cu':''}"><span class="nl">${w[0]}</span><div class="nimg"><img src="assets/${w[1]}" alt="" loading="lazy"></div></a>`});
+ h+=`<a class="nx" href="${n.dataset.href}" style="left:${L(NP[0])};top:${NP[1]}vh"><span class="nl">${N[0]} →</span><div class="nimg"><img src="assets/${N[1]}" alt="${N[0]}"><div class="npx">${'<i></i>'.repeat(70)}</div></div><em>${N[3]}</em></a>`;wk.innerHTML=h;
+ const A=$$('#wk a:not(.nx)'),X=$('#wk .nx'),hd=n.querySelector('.h2'),sm=n.querySelector('small'),px=[...X.querySelectorAll('.npx i')].sort(()=>Math.random()-.5);let done=0;
+ (function f(){const r=n.getBoundingClientRect(),q=cl(-r.top/(r.height-innerHeight));
+  A.forEach(a=>{const d=cl(q*(a.classList.contains('cu')?4:2.4));a.style.opacity=1-d*.85;a.style.filter=`grayscale(${d}) brightness(${1-d*.5})`});hd.style.opacity=sm.style.opacity=1-cl(q*2)*.7;
+  const k=cl((q-.3)/.62),cnt=Math.round(k*px.length);px.forEach((p,i)=>p.classList.toggle('on',i<cnt));
+  if(q>=.97&&!done){done=1;const cs=$$('#pxo i');cs.sort(()=>Math.random()-.5).forEach((x,i)=>setTimeout(()=>x.classList.remove('off'),i/cs.length*520));setTimeout(()=>location.href=n.dataset.href,640)}
   if(q<.9)done=0;requestAnimationFrame(f)})()})();
 // боковая навигация-точки
 (()=>{const S=[['.hero','обложка'],['#task','задача'],['#proc','процесс'],['#res','результат'],['.gal','скриншоты'],['#next','следующий кейс']].filter(x=>$(x[0]));
@@ -285,4 +289,4 @@ const TG='https://t.me/safonovadsgn';$$('[data-tg]').forEach(a=>{a.href=TG;a.tar
 (()=>{const re=/(^|[\s(«])(в|во|и|с|со|к|ко|на|по|о|об|у|а|за|не|до|из|от|для|что|без|при|или|но|же|как|так|это|мы|я)\s/gi;
  const w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT,{acceptNode:n=>n.parentElement.closest('script,style,svg,#code,.mq')?2:1});const ns=[];while(w.nextNode())ns.push(w.currentNode);
  ns.forEach(n=>{const t=n.textContent.replace(re,(m,a,b)=>a+b+'\u00a0').replace(re,(m,a,b)=>a+b+'\u00a0');if(t!==n.textContent)n.textContent=t})})();
-</script><script src="tg.js"></script><script src="menu.js"></script></body></html>
+</script><script src="tg.js"></script><script src="menu.js"></script><script src="analytics.js" defer></script></body></html>
