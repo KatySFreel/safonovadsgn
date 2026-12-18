@@ -1,16 +1,16 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Morncoffee — case study: idea, design and development of a coffee shop website</title>
-<meta name="description" content="Case study by Ekaterina Safonova: the Morncoffee coffee shop website from scratch — idea, design in 2 weeks, development in a week, animations. The work won competition awards.">
+<title>Morncoffee — case study: a coffee shop website from scratch</title>
+<meta name="description" content="Case study by Ekaterina Safonova: the Morncoffee coffee shop website from scratch — idea, design in 2 weeks, development in a week. Won competition awards.">
 <link rel="canonical" href="https://katysfreel.github.io/safonovadsgn/en-case-morncoffee.html">
 <meta property="og:type" content="website"><meta property="og:locale" content="en_US"><meta property="og:site_name" content="safonovadsgn">
-<meta property="og:title" content="Morncoffee — case study: idea, design and development of a coffee shop website"><meta property="og:description" content="Case study by Ekaterina Safonova: the Morncoffee coffee shop website from scratch — idea, design in 2 weeks, development in a week, animations. The work won competition awards."><meta property="og:url" content="https://katysfreel.github.io/safonovadsgn/case-morncoffee.html">
+<meta property="og:title" content="Morncoffee — case study: idea, design and development of a coffee shop website"><meta property="og:description" content="Case study by Ekaterina Safonova: the Morncoffee coffee shop website from scratch — idea, design in 2 weeks, development in a week. Won competition awards."><meta property="og:url" content="https://katysfreel.github.io/safonovadsgn/case-morncoffee.html">
 <meta property="og:image" content="https://katysfreel.github.io/safonovadsgn/assets/og.jpg"><meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#2f3cff"><meta name="robots" content="index,follow">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' fill='%232f3cff'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 
-<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;800&family=IBM+Plex+Mono:wght@400;500&family=Caveat:wght@500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;800&family=IBM+Plex+Mono:wght@400;500&family=Caveat:wght@500&display=swap" rel="stylesheet" media="print" onload="this.media='all'"><noscript><link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;800&family=IBM+Plex+Mono:wght@400;500&family=Caveat:wght@500&display=swap" rel="stylesheet"></noscript>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}html,body{overflow-x:clip}a{color:inherit;text-decoration:none}
 body{color:#111;font:14px/1.45 'IBM Plex Mono',monospace;-webkit-font-smoothing:antialiased;background:#fff radial-gradient(circle,rgba(17,17,17,.13) 1px,transparent 1.5px) calc(100vw/-28) calc(100vh/-24)/calc(100vw/14) calc(100vh/12) fixed}
@@ -149,17 +149,43 @@ p,small,dd,li,.mut,h1,h2,h3{text-wrap:pretty}.door p,.cdesc p,.hook p,.ms p{text
 @media (max-width:760px){#days i{width:7px!important;height:7px!important;transition:background .3s,transform .3s}#days i.on{transform:scale(1.25)}#days .dnum{bottom:calc(16vh - 22px)}#days .ms.cur{bottom:calc(16vh + 104px)!important}#days .ms.cur b{font-size:30px!important}}
 @media (min-width:761px){#days .ms.up:not(.cur) b,#days .ms.up:not(.cur) small{position:relative;top:-46px}}
 @media (max-width:760px){#days .big{position:absolute!important;left:50%!important;right:auto!important;top:auto!important;bottom:calc(16vh - 86px)!important;translate:-50% 0;font-size:40px!important;margin:0!important;white-space:nowrap;text-align:center}#days .big small{font-size:14px}}
-.xcta{padding:12vh 2vw 4vh}.xcta .xin{display:grid;grid-template-columns:1.4fr 1fr;gap:4vw;align-items:end;background:#111;color:#fff;padding:6vh 4vw}
-.xcta .xk{display:inline-block;padding:4px 9px;border-radius:999px;background:#2f3cff;font:400 11px/1 'IBM Plex Mono',monospace;text-transform:uppercase}
-.xcta h2{margin-top:18px;font:600 clamp(36px,5vw,76px)/.92 'Inter Tight';letter-spacing:-.055em}
-.xcta p{margin-top:18px;max-width:520px;font-size:14px;line-height:1.5;color:#bbb}
-.xcta .xr{display:flex;flex-direction:column;align-items:stretch;gap:10px}
-.xcta .xr b{font:600 clamp(32px,3.4vw,52px)/1 'Inter Tight';letter-spacing:-.04em;color:#8d95ff;margin-bottom:8px}
-.xcta .btn{justify-content:center;height:54px;padding-top:0;padding-bottom:0}
-.xcta .xb{background:#2f3cff;color:#fff}.xcta .xb:hover{background:#fff;color:#111}
-.xcta .xg{background:none;color:#fff;box-shadow:inset 0 0 0 1.5px #fff}.xcta .xg:hover{background:#fff;color:#111}
-@media (max-width:760px){.xcta{padding:8vh 4vw 2vh}.xcta .xin{grid-template-columns:1fr;padding:32px 20px;gap:26px}.xcta h2{font-size:40px}}
-</style></head><body>
+@media (max-width:760px){}
+
+
+
+
+
+
+
+@media (max-width:760px){.pst{padding-top:76px!important}#task{padding-bottom:4vh}}
+.offer{grid-column:1/13;display:grid;grid-template-columns:1fr 1fr;gap:var(--gut,2vw);margin-top:12vh}
+.offer h3{font:600 clamp(30px,3vw,48px)/.95 'Inter Tight';letter-spacing:-.05em}
+.offer p{margin-top:14px;font-size:14px;line-height:1.5;max-width:420px}
+.of1{display:flex;flex-direction:column;align-items:flex-start;padding:28px 30px 30px;background:#f2f2f2;min-height:300px}
+.of1 p{color:#555}.of1 .btn{margin-top:auto;height:52px;padding-top:0;padding-bottom:0}
+.ofh{display:flex;align-items:center;gap:10px;margin-bottom:auto;padding-bottom:28px;font:400 12px/1.2 'IBM Plex Mono',monospace;color:#777}
+.ofh img{width:40px;height:40px;border-radius:50%;object-fit:cover;object-position:50% 30%}
+.of2{position:relative;overflow:hidden;display:flex;flex-direction:column;align-items:flex-start;padding:28px 30px 30px;background:#111;color:#fff;min-height:300px;transition:background .35s}
+.of2:hover{background:#2f3cff}
+.of2 .xtag{font:400 11px/1 'IBM Plex Mono',monospace;text-transform:uppercase;padding:4px 9px;border-radius:999px;background:#2f3cff;color:#fff;margin-bottom:auto;transition:background .35s,color .35s}
+.of2:hover .xtag{background:#fff;color:#2f3cff}
+.of2 h3{margin-top:28px}.of2 b{display:block;margin-top:8px;font:500 24px/1 'Inter Tight';letter-spacing:-.03em}
+.of2 p{color:#aaa}.of2:hover p{color:#dfe2ff}
+.of2 .more{margin-top:22px;font:500 15px/1 'Inter Tight'}
+.pxc{position:absolute;right:0;top:0;width:132px;height:132px;background:repeating-conic-gradient(#2f3cff 0 25%,transparent 0 50%) 0 0/22px 22px;-webkit-mask:linear-gradient(225deg,#000 30%,transparent 72%);mask:linear-gradient(225deg,#000 30%,transparent 72%);transition:transform .6s cubic-bezier(.2,.7,.2,1)}
+.of2:hover .pxc{transform:scale(1.15);background-image:repeating-conic-gradient(#fff 0 25%,transparent 0 50%)}
+@media (max-width:760px){.offer{grid-template-columns:1fr;gap:12px;margin-top:7vh}.of1,.of2{min-height:0;padding:24px 20px}.of1 .btn{margin-top:22px;width:100%;justify-content:center}.ofh{padding-bottom:22px}.pxc{width:96px;height:96px;background-size:16px 16px}}
+.of2{overflow:visible!important}.of2 .pxc{display:none}
+
+
+.of2 .oh{display:flex;justify-content:space-between;align-items:baseline;gap:16px;width:100%;margin-top:28px}.of2 .oh h3{margin:0}.of2 .oh b{margin:0;white-space:nowrap;font:500 clamp(22px,2vw,30px)/1 'Inter Tight';letter-spacing:-.03em}
+@media (max-width:760px){.offer{gap:28px}}
+.of2 .pfx{position:absolute;left:0;right:0;top:0;display:grid;grid-template-columns:repeat(48,1fr);pointer-events:none}
+.of2 .pfx i{aspect-ratio:1}.of2 .pfx i.w{background:#fff}
+.of1,.of2{min-height:230px!important}
+.of2 .oh h3{display:flex;align-items:center;gap:10px}.of2 .oh .nfo2{margin:0;width:22px;height:22px;font-size:12px;transition:background .35s,color .35s}.of2:hover .oh .nfo2{background:#fff;color:#2f3cff}
+@media (max-width:760px){.of1,.of2{min-height:0!important}.of2{padding-top:34px!important}}
+.of1 p{margin-bottom:26px}.of1 .btn{margin-top:auto}.of2 .oh .nfo2{font:600 12px/1 'Inter Tight',sans-serif!important;letter-spacing:0!important;padding:0;position:relative;top:2px}@media (min-width:761px){.of2{padding-right:120px!important}}</style><script type="application/ld+json" data-g="1">{"@context": "https://schema.org", "@graph": [{"@type": "CreativeWork", "name": "Morncoffee — case study: a coffee shop website from scratch", "headline": "Morncoffee — case study: a coffee shop website from scratch", "description": "Case study by Ekaterina Safonova: the Morncoffee coffee shop website from scratch — idea, design in 2 weeks, development in a week. Won competition awards.", "url": "https://katysfreel.github.io/safonovadsgn/en-case-morncoffee.html", "inLanguage": "en", "author": {"@type": "Person", "name": "Ekaterina Safonova", "alternateName": "Екатерина Сафонова", "url": "https://katysfreel.github.io/safonovadsgn/en.html", "jobTitle": "Web designer and front-end developer"}, "creator": {"@type": "Person", "name": "Ekaterina Safonova", "alternateName": "Екатерина Сафонова", "url": "https://katysfreel.github.io/safonovadsgn/en.html", "jobTitle": "Web designer and front-end developer"}, "dateModified": "2026-12-19", "image": "https://katysfreel.github.io/safonovadsgn/assets/og.jpg"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "safonovadsgn", "item": "https://katysfreel.github.io/safonovadsgn/en.html"}, {"@type": "ListItem", "position": 2, "name": "All projects", "item": "https://katysfreel.github.io/safonovadsgn/en-projects.html"}, {"@type": "ListItem", "position": 3, "name": "Morncoffee", "item": "https://katysfreel.github.io/safonovadsgn/en-case-morncoffee.html"}]}]}</script></head><body>
 <svg width="0" height="0" style="position:absolute"><filter id="pencil" x="-10%" y="-10%" width="120%" height="120%"><feTurbulence type="fractalNoise" baseFrequency="1.4" numOctaves="2" seed="3" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="1.6" result="d"/><feColorMatrix in="n" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -1.6 1.5" result="grain"/><feComposite in="d" in2="grain" operator="in"/></filter></svg>
 <div class="top"><a class="logo" href="en.html">safonovadsgn</a><nav><a href="en.html#works">work</a><a href="en.html#services">services</a><a href="en.html#prices">prices</a><a href="en.html#about">about</a><a href="en.html#contacts">contacts</a></nav><span class="tr"><span class="lang"><a href="case-morncoffee.html" hreflang="ru" title="Russian version">RU</a> / <b>EN</b></span><a class="btn btn--sm" data-tg>Discuss your project →</a></span></div>
 
@@ -172,12 +198,12 @@ p,small,dd,li,.mut,h1,h2,h3{text-wrap:pretty}.door p,.cdesc p,.hook p,.ms p{text
     <div><dt>Role</dt><dd>Idea, design<br>& development</dd></div>
     <div><dt>Timeline</dt><dd>~3 weeks</dd></div>
     <div><dt>Scope</dt><dd>A well-structured site: menu, events program, the project idea on every screen</dd></div>
-    <div><dt>Stack</dt><dd class="stack"><span><img src="https://cdn.simpleicons.org/figma" alt="" width="14" height="14" onerror="this.remove()">Figma</span><span><i>C</i>Codex</span></dd></div>
+    <div><dt>Stack</dt><dd class="stack"><span><img decoding="async" src="https://cdn.simpleicons.org/figma" alt="" width="14" height="14" onerror="this.remove()">Figma</span><span><i>C</i>Codex</span></dd></div>
     <div><dt>Website</dt><dd><a class="live" href="https://katysfreel.github.io/morncoffee-site/" target="_blank" rel="noopener">open the website ↗</a><br><a class="live" href="https://www.behance.net/gallery/240525103/Sober-Rave-Coffee-Visual-Identity-Landing-Page" target="_blank" rel="noopener">case on Behance ↗</a></dd></div>
   </dl>
 </header>
 
-<div class="pxw cover"><img src="assets/pj2/morn.webp" alt="Morncoffee coffee shop website — first screen"></div>
+<div class="pxw cover"><img decoding="async" src="assets/pj2/morn.webp" alt="Morncoffee coffee shop website — first screen"></div>
 
 <section class="sec g blk" id="task">
   <h2 class="h2 rv">Task</h2>
@@ -189,7 +215,7 @@ p,small,dd,li,.mut,h1,h2,h3{text-wrap:pretty}.door p,.cdesc p,.hook p,.ms p{text
     <li class="rv"><div><b>Animations</b><p>Designed motion across the site so it feels alive.</p></div></li>
     <li class="rv"><div><b>Development in a week</b><p>Built the site from my own designs, animations included.</p></div></li>
   </ol>
-  <div class="tools rv"><span><img src="https://cdn.simpleicons.org/figma" alt="" width="14" height="14" onerror="this.remove()">Figma</span><span><i>C</i>Codex</span><span>Concept</span><span>Identity</span><span>UI design</span><span>Animations</span><span>Responsive</span></div>
+  <div class="tools rv"><span><img decoding="async" loading="lazy" src="https://cdn.simpleicons.org/figma" alt="" width="14" height="14" onerror="this.remove()">Figma</span><span><i>C</i>Codex</span><span>Concept</span><span>Identity</span><span>UI design</span><span>Animations</span><span>Responsive</span></div>
 </section>
 
 <section class="proc" id="proc"><div class="pst">
@@ -206,9 +232,8 @@ p,small,dd,li,.mut,h1,h2,h3{text-wrap:pretty}.door p,.cdesc p,.hook p,.ms p{text
     <div class="rv"><b data-v="100" data-s="%">100%</b><p>of the idea created from scratch</p></div>
     <div class="rv"><b data-v="2">2</b><p>contest awards</p></div>
   </div>
-</section>
+<div class="offer rv"><div class="of1"><div class="ofh"><img decoding="async" loading="lazy" src="assets/kate-photo.webp" alt=""><span>Katya · I reply within a day</span></div><h3>Similar task?</h3><p>Tell me what you need — I’ll send timing, cost and a work plan.</p><a class="btn" data-tg>Discuss the project →</a></div><a class="of2" data-xp href="#"><span class="pfx" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i class="w"></i><i></i><i></i><i></i><i class="w"></i><i class="w"></i><i class="w"></i><i></i><i></i><i class="w"></i><i></i><i></i><i></i><i></i><i class="w"></i><i class="w"></i><i></i><i class="w"></i><i class="w"></i><i class="w"></i><i class="w"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="w"></i><i></i><i></i><i></i><i></i><i class="w"></i><i class="w"></i><i class="w"></i><i class="w"></i><i></i><i class="w"></i><i></i><i class="w"></i><i></i><i></i><i class="w"></i><i></i><i></i><i></i><i></i><i></i><i class="w"></i><i></i><i></i><i></i><i class="w"></i><i></i><i></i><i></i><i class="w"></i><i></i><i class="w"></i><i class="w"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="w"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="w"></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="w"></i></span><span class="xtag">new</span><span class="oh"><h3>Website in&nbsp;2&nbsp;days<i class="nfo2">i</i></h3><b>25k ₽</b></span><p>one day to agree, one day to build and launch;<br>unique design</p></a></div></section>
 
-<section class="xcta"><div class="xin"><div><span class="xk">new</span><h2>Need a site faster?</h2><p>A website in&nbsp;2&nbsp;days: one day to agree, one day to build and launch. Unique design, mobile version, domain and basic SEO.</p></div><div class="xr"><b>25k ₽</b><a class="btn xb" data-xp href="#">I want a 2-day site →</a><a class="btn btn--ghost xg" data-tg>Discuss another project</a></div></div></section>
 <section class="next" id="next" data-href="en-case-udachniy.html"><div class="ns"><h2 class="h2">Work</h2><small>Next case — keep scrolling ↓</small><div class="wk" id="wk"></div></div></section>
 <div class="foot"><span>© 2026 safonovadsgn</span><a href="en.html">all work ↑</a></div>
 
@@ -245,9 +270,9 @@ dots.forEach((d,i)=>{d.onclick=()=>goK(i)});ms.forEach(m=>{m.onclick=()=>goK(+m.
 (()=>{const n=$('#next'),wk=$('#wk'),W=[['001 Udachny Village','pj2/udachniy.webp','en-case-udachniy.html','development from designs'],['002 Acquire','pj2/acqcover.webp','en-case-acquire.html','UI/UX-design & development'],['003 Morncoffee','pj2/morn.webp','en-case-morncoffee.html','idea, design & development'],['004 Alekhin’s Home','pj2/alekhins.webp','',''],['005 Stephen King','pj/king.webp','',''],['006 SA Adventures','shots/south-african.webp','',''],['007 ClayPaky Russia','pj2/claypaky.webp','',''],['008 Gromko Trading House','pj2/tdgromko.webp','',''],['009 Woodslab','pj2/woodslab.webp','',''],['010 Catalyst','pj2/catalyst.webp','',''],['011 Sovere','pj2/sovere.webp','',''],['012 E-dictum','pj2/edictum.webp','',''],['013 Skillbox','pj2/skillbox.webp','','']],cur=location.pathname.split('/').pop().replace(/^en-/,''),nx=n.dataset.href.replace(/^en-/,'');
  const M=innerWidth<761,st=parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--col'))||0;
  const P=M?[[0,30],[1,30],[0,72],[1,72]]:[[1,30],[3,30],[6,30],[0,51],[2,51],[4,51],[6,51],[1,72],[3,72],[5,72]],NP=M?[.5,51]:[5,30];
- const list=W.filter(w=>w[2]!==nx).slice(0,P.length),N=W.find(w=>w[2]===nx);let h='';
+ const list=W.filter(w=>w[2].replace(/^en-/,'')!==nx).slice(0,P.length),N=W.find(w=>w[2].replace(/^en-/,'')===nx);let h='';
  const L=c=>M?`${4+c*48}vw`:`calc(var(--m) + ${2*c}*(var(--col) + var(--gut)))`;
- list.forEach((w,i)=>{h+=`<a style="left:${L(P[i][0])};top:${P[i][1]}vh" class="${w[2]===cur?'cu':''}"><span class="nl">${w[0]}</span><div class="nimg"><img src="assets/${w[1]}" alt="" loading="lazy"></div></a>`});
+ list.forEach((w,i)=>{h+=`<a style="left:${L(P[i][0])};top:${P[i][1]}vh" class="${w[2].replace(/^en-/,'')===cur?'cu':''}"><span class="nl">${w[0]}</span><div class="nimg"><img src="assets/${w[1]}" alt="" loading="lazy"></div></a>`});
  h+=`<a class="nx" href="${n.dataset.href}" style="left:${L(NP[0])};top:${NP[1]}vh"><span class="nl">${N[0]} →</span><div class="nimg"><img src="assets/${N[1]}" alt="${N[0]}"><div class="npx">${'<i></i>'.repeat(70)}</div></div><em>${N[3]}</em></a>`;wk.innerHTML=h;
  const A=$$('#wk a:not(.nx)'),X=$('#wk .nx'),hd=n.querySelector('.h2'),sm=n.querySelector('small'),px=[...X.querySelectorAll('.npx i')].sort(()=>Math.random()-.5);let done=0;
  (function f(){const r=n.getBoundingClientRect(),q=cl(-r.top/(r.height-innerHeight));
@@ -256,7 +281,7 @@ dots.forEach((d,i)=>{d.onclick=()=>goK(i)});ms.forEach(m=>{m.onclick=()=>goK(+m.
   if(q>=.97&&!done){done=1;const cs=$$('#pxo i');cs.sort(()=>Math.random()-.5).forEach((x,i)=>setTimeout(()=>x.classList.remove('off'),i/cs.length*520));setTimeout(()=>location.href=n.dataset.href,640)}
   if(q<.9)done=0;requestAnimationFrame(f)})()})();
 // боковая навигация-точки
-(()=>{const S=[['.hero','cover'],['#task','task'],['#proc','process'],['#res','result'],['.gal','screenshots'],['#next','next case']].filter(x=>$(x[0]));
+(()=>{const S=[['.hero','cover'],['#task','task'],['#proc','process'],['#res','result'],['.quote','review'],['.gal','screenshots'],['#next','next case']].filter(x=>$(x[0]));
  const n=document.createElement('nav');n.className='snav';n.innerHTML=S.map(x=>`<a><span>${x[1]}</span><i></i></a>`).join('');document.body.append(n);const as=[...n.children];
  as.forEach((a,i)=>a.onclick=()=>scrollTo({top:$(S[i][0]).getBoundingClientRect().top+scrollY,behavior:'smooth'}));
  (function f(){let k=0;S.forEach((x,i)=>{if($(x[0]).getBoundingClientRect().top<innerHeight*.45)k=i});as.forEach((a,i)=>a.classList.toggle('on',i===k));
@@ -299,4 +324,4 @@ const TG='https://t.me/safonovadsgn';$$('[data-tg]').forEach(a=>{a.href=TG;a.tar
 (()=>{const re=/(^|[\s(«])(в|во|и|с|со|к|ко|на|по|о|об|у|а|за|не|до|из|от|для|что|без|при|или|но|же|как|так|это|мы|я)\s/gi;
  const w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT,{acceptNode:n=>n.parentElement.closest('script,style,svg,#code,.mq')?2:1});const ns=[];while(w.nextNode())ns.push(w.currentNode);
  ns.forEach(n=>{const t=n.textContent.replace(re,(m,a,b)=>a+b+'\u00a0').replace(re,(m,a,b)=>a+b+'\u00a0');if(t!==n.textContent)n.textContent=t})})();
-</script><script src="tg.js"></script><script src="menu.js"></script><script src="fx.js" defer></script><script src="analytics.js" defer></script></body></html>
+</script><script src="tg.js?v=20261219d"></script><script src="menu.js?v=20261219d"></script><script src="fx.js?v=20261219d" defer></script><script src="analytics.js?v=20261219d" defer></script></body></html>

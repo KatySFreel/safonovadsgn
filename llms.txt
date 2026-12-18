@@ -1,0 +1,32 @@
+# safonovadsgn — Екатерина Сафонова
+
+> Веб-дизайнер и фронтенд-разработчик. Делаю сайты под ключ: дизайн с нуля, вёрстка по макетам Figma без расхождений, контроль вёрстки других команд, доработки, админ-панели и интеграции с CRM. Работаю на Next.js, WordPress и Tilda. Самозанятая, работаю по договору с чеком.
+
+Web designer and front-end developer Ekaterina Safonova (Russia, works remotely). Websites on Next.js, WordPress and Tilda: design from scratch, pixel-accurate development from Figma, admin panels, CRM integrations.
+
+## Услуги и цены (₽)
+
+- Экспресс-сайт за 2 дня: 25 тыс. ₽ — день согласуем, день делаем и запускаем; уникальный дизайн, часть визуала с нейросетями.
+- Небольшой сайт (лендинг или сайт-визитка): 25–60 тыс. ₽
+- Корпоративный многостраничный сайт: 60–180 тыс. ₽
+- Большой проект (дизайн и разработка, админ-панель, CRM): 180–300 тыс. ₽
+- Доработки (правки, новые блоки, интеграции): от 2 000 ₽
+
+## Кейсы
+
+- [Удачный посёлок](https://katysfreel.github.io/safonovadsgn/case-udachniy.html): сайт коттеджного посёлка на Next.js по макетам — 30+ страниц, админ-панель, интеграция с amoCRM, сдан на 6 дней раньше дедлайна (17 дней).
+- [Acquire](https://katysfreel.github.io/safonovadsgn/case-acquire.html): дизайн и разработка сайта международного digital-агентства на WordPress.
+- [Morncoffee](https://katysfreel.github.io/safonovadsgn/case-morncoffee.html): сайт кофейни с нуля — идея, дизайн за 2 недели, разработка за неделю; награды конкурсов.
+- [Все проекты](https://katysfreel.github.io/safonovadsgn/projects.html): 26 работ — Next.js, WordPress, Tilda.
+
+## Статьи
+
+- [Как подготовить макет к вёрстке](https://katysfreel.github.io/safonovadsgn/blog-maket-k-verstke.html): чек-лист из 10 пунктов для Figma.
+- [Tilda или код](https://katysfreel.github.io/safonovadsgn/blog-tilda-ili-kod.html): когда хватает конструктора, а когда нужен код или WordPress.
+- [Из чего складывается стоимость сайта](https://katysfreel.github.io/safonovadsgn/blog-stoimost-sajta.html): разбор коммерческого предложения по строчкам.
+
+## Контакты
+
+- Telegram: https://t.me/safonovadsgn
+- WhatsApp: https://wa.me/79992209371
+- Сайт: https://katysfreel.github.io/safonovadsgn/ (English: https://katysfreel.github.io/safonovadsgn/en.html)

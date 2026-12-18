@@ -13,6 +13,7 @@
   };
   let c = null; try { c = JSON.parse(localStorage.getItem(K)) } catch (e) {}
   if (c) load(c);
+  if (/^(127\.0\.0\.1|localhost|\[::1\])$/.test(location.hostname)) return; // локально баннер и метрика не нужны
 
   const st = document.createElement('style');
   st.textContent = `#ckb{--p:14px;position:fixed;right:0;bottom:0;z-index:9400;width:min(460px,100vw);color:#fff;font:13px/1.5 'IBM Plex Mono',monospace}
