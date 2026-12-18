@@ -143,7 +143,7 @@ p,small,dd,li,.mut,h1,h2,h3{text-wrap:pretty}.door p,.cdesc p,.hook p,.ms p{text
 @media (max-width:760px){.wk a{width:44vw}}
 .cover{height:auto!important;aspect-ratio:1.6}
 @media (max-width:760px){.pst .big{top:0!important;margin-top:3vh!important}.pst{padding-top:3vh!important}.days{margin-top:28vh!important}.days i{width:11px!important;height:11px!important}.ms{bottom:calc(8vh + 56px)!important}.ms p{font-size:13px!important}}
-.wk .npx i{aspect-ratio:1}</style></head><body>
+.wk .npx i{aspect-ratio:1}.cover{height:auto!important;aspect-ratio:auto!important}.cover img{height:auto!important;object-fit:contain}#days i,#days .ms{cursor:pointer}#days .ms.hid b,#days .ms.hid small{opacity:0}#days .ms b,#days .ms small{transition:opacity .3s}@media (max-width:760px){.pst{padding-top:150px!important;justify-content:flex-start}.pst .big{position:absolute!important;top:96px!important;right:4vw!important;margin:0!important;font-size:64px!important}.days{margin-top:auto!important;padding-bottom:16vh!important}.ms{bottom:calc(16vh + 70px)!important}}</style></head><body>
 <svg width="0" height="0" style="position:absolute"><filter id="pencil" x="-10%" y="-10%" width="120%" height="120%"><feTurbulence type="fractalNoise" baseFrequency="1.4" numOctaves="2" seed="3" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="1.6" result="d"/><feColorMatrix in="n" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -1.6 1.5" result="grain"/><feComposite in="d" in2="grain" operator="in"/></filter></svg>
 <div class="top"><a class="logo" href="index.html">safonovadsgn</a><nav><a href="index.html#works">работы</a><a href="index.html#services">услуги</a><a href="index.html#prices">цены</a><a href="index.html#about">обо мне</a><a href="index.html#contacts">контакты</a></nav><span class="tr"><span class="lang"><b>RU</b> / <a href="en-case-udachniy.html" hreflang="en" title="English version">EN</a></span><a class="btn btn--sm" data-tg>Обсудить задачу →</a></span></div>
 
@@ -161,7 +161,7 @@ p,small,dd,li,.mut,h1,h2,h3{text-wrap:pretty}.door p,.cdesc p,.hook p,.ms p{text
   </dl>
 </header>
 
-<div class="pxw cover"><img src="assets/pj2/udachniy.jpg" alt="Сайт «Удачный посёлок» — первый экран"></div>
+<div class="pxw cover"><img src="assets/pj2/udachniy.webp" alt="Сайт «Удачный посёлок» — первый экран"></div>
 
 <section class="sec g blk" id="task">
   <h2 class="h2 rv">Задача</h2>
@@ -193,13 +193,6 @@ p,small,dd,li,.mut,h1,h2,h3{text-wrap:pretty}.door p,.cdesc p,.hook p,.ms p{text
   </div>
 </section>
 
-<div class="gal">
-  <div class="pxw"><img src="assets/shots/udachniy-1.jpg" alt=""></div>
-  <div class="pxw"><img src="assets/shots/udachniy-2.jpg" alt=""></div>
-  <div class="pxw"><img src="assets/shots/udachniy-3.jpg" alt=""></div>
-  <div class="pxw"><img src="assets/shots/udachniy-4.jpg" alt=""></div>
-</div>
-
 <section class="sec g"><p class="quote rv">«Сегодня помощница уже поменяла схемы и&nbsp;информацию о&nbsp;домах. В&nbsp;остальном всё, очень красивый сайт.»<small>заказчица проекта, из&nbsp;переписки в&nbsp;Telegram</small></p></section>
 
 <section class="next" id="next" data-href="case-acquire.html"><div class="ns"><h2 class="h2">Работы</h2><small>Следующий кейс — листайте дальше ↓</small><div class="wk" id="wk"></div></div></section>
@@ -223,8 +216,10 @@ let h='';for(let i=0;i<NT;i++)h+=`<i class="${i===NT-1&&NT>ND?'dl':''}"></i>`;da
 M.forEach(([d,t,s,x])=>{const l=(d+.5)/NT*100;days.insertAdjacentHTML('beforeend',`<div class="ms ${l<12?'e0':l>88?'e1':''}" data-d="${d}" style="left:${l}%"><b>${t}</b><small>${s}</small><p>${x||''}</p></div>`)});
 if(NT>ND)days.insertAdjacentHTML('beforeend',`<div class="ms dl on" style="left:${(NT-.5)/NT*100}%"><b>10 декабря</b><small>дедлайн</small></div>`);
 const dots=$$('#days i'),ms=$$('.ms[data-d]'),proc=$('#proc');let last=-1;
-(function f(){const r=proc.getBoundingClientRect(),q=cl(-r.top/(r.height-innerHeight)),k=Math.min(ND-1,Math.floor(q*(ND+.99)));
- if(k!==last){last=k;dots.forEach((d,i)=>d.classList.toggle('on',i<=k&&i<ND));ms.forEach(m=>m.classList.toggle('on',+m.dataset.d<=k));const cu=ms.filter(m=>+m.dataset.d<=k).pop();ms.forEach(m=>m.classList.toggle('cur',m===cu));$('#dn').textContent=String(k+1).padStart(2,'0')}
+let HV=-1;const toK=i=>Math.max(0,Math.min(ND-1,i)),goK=i=>{const st=proc.offsetTop+(toK(i)+.5)/(ND+.99)*(proc.offsetHeight-innerHeight);scrollTo({top:st,behavior:'smooth'})};
+dots.forEach((d,i)=>{d.onclick=()=>goK(i)});ms.forEach(m=>{m.onclick=()=>goK(+m.dataset.d)});
+(function f(){const r=proc.getBoundingClientRect(),q=cl(-r.top/(r.height-innerHeight)),k=HV>=0?HV:Math.min(ND-1,Math.floor(q*(ND+.99)));
+ if(k!==last){last=k;dots.forEach((d,i)=>d.classList.toggle('on',i<=k&&i<ND));ms.forEach(m=>m.classList.toggle('on',+m.dataset.d<=k));const cu=ms.filter(m=>+m.dataset.d<=k).pop();ms.forEach(m=>m.classList.toggle('cur',m===cu));ms.forEach((m,j)=>{const nx=ms[j+1];m.classList.toggle('hid',m!==cu&&!!nx&&nx.classList.contains('on')&&+nx.dataset.d-+m.dataset.d<=1)});$('#dn').textContent=String(k+1).padStart(2,'0')}
  requestAnimationFrame(f)})();
 
 // процесс: точки под текущим этапом поднимаются волной и слегка «дышат», подписи едут вместе с волной
@@ -232,7 +227,7 @@ const dots=$$('#days i'),ms=$$('.ms[data-d]'),proc=$('#proc');let last=-1;
  dots.forEach((d,i)=>{const g=Math.exp(-((i-cx)**2)/9),y=-(innerWidth<761?22:92)*g-(innerWidth<761?4:9)*g*Math.sin(t*2.6-i*.8);d._y=(d._y||0)+(y-(d._y||0))*.12;d.style.translate=`0 ${d._y.toFixed(1)}px`});
  ms.forEach(m=>{const g=Math.exp(-((+m.dataset.d-cx)**2)/9);m._y=(m._y||0)+(-(innerWidth<761?22:92)*g-(m._y||0))*.12;m.style.setProperty('--wy',m._y.toFixed(1)+'px')})}requestAnimationFrame(w)})(T0)})();
 // следующий кейс: сетка работ как на главной, остальные гаснут, следующий заполняется синими пикселями → переход
-(()=>{const n=$('#next'),wk=$('#wk'),W=[['001 Удачный посёлок','pj2/udachniy.jpg','case-udachniy.html','разработка по макетам'],['002 Acquire','pj2/acqcover.jpg','case-acquire.html','UI/UX-дизайн и разработка'],['003 Morncoffee','pj2/morn.jpg','case-morncoffee.html','идея, дизайн и разработка'],['004 Alekhin’s Home','pj2/alekhins.jpg','',''],['005 Стивен Кинг','pj/king.jpg','',''],['006 SA Adventures','shots/south-african.jpg','',''],['007 ClayPaky Россия','pj2/claypaky.jpg','',''],['008 Торговый дом Громко','pj2/tdgromko.jpg','',''],['009 Woodslab','pj2/woodslab.jpg','',''],['010 Catalyst','pj2/catalyst.jpg','',''],['011 Sovere','pj2/sovere.jpg','',''],['012 E-dictum','pj2/edictum.jpg','',''],['013 Skillbox','pj2/skillbox.jpg','','']],cur=location.pathname.split('/').pop().replace(/^en-/,''),nx=n.dataset.href.replace(/^en-/,'');
+(()=>{const n=$('#next'),wk=$('#wk'),W=[['001 Удачный посёлок','pj2/udachniy.webp','case-udachniy.html','разработка по макетам'],['002 Acquire','pj2/acqcover.webp','case-acquire.html','UI/UX-дизайн и разработка'],['003 Morncoffee','pj2/morn.webp','case-morncoffee.html','идея, дизайн и разработка'],['004 Alekhin’s Home','pj2/alekhins.webp','',''],['005 Стивен Кинг','pj/king.webp','',''],['006 SA Adventures','shots/south-african.webp','',''],['007 ClayPaky Россия','pj2/claypaky.webp','',''],['008 Торговый дом Громко','pj2/tdgromko.webp','',''],['009 Woodslab','pj2/woodslab.webp','',''],['010 Catalyst','pj2/catalyst.webp','',''],['011 Sovere','pj2/sovere.webp','',''],['012 E-dictum','pj2/edictum.webp','',''],['013 Skillbox','pj2/skillbox.webp','','']],cur=location.pathname.split('/').pop().replace(/^en-/,''),nx=n.dataset.href.replace(/^en-/,'');
  const M=innerWidth<761,st=parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--col'))||0;
  const P=M?[[0,30],[1,30],[0,72],[1,72]]:[[1,30],[3,30],[6,30],[0,51],[2,51],[4,51],[6,51],[1,72],[3,72],[5,72]],NP=M?[.5,51]:[5,30];
  const list=W.filter(w=>w[2]!==nx).slice(0,P.length),N=W.find(w=>w[2]===nx);let h='';

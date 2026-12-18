@@ -26,7 +26,7 @@
 .cd{display:block;min-width:0;transition:opacity .35s,transform .35s}.cd.hid{display:none}.cd.out{opacity:0;transform:translateY(12px)}
 .cd .lb{display:flex;justify-content:space-between;gap:8px;white-space:nowrap;padding:3px 6px;background:#efefef;font-size:11px;text-transform:uppercase;transition:background .3s,color .3s}.cd .lb b{font-weight:400;opacity:.6}.cd .lb>span{overflow:hidden;text-overflow:ellipsis}
 .cd:hover .lb{background:var(--b);color:#fff}
-.cd .pi{position:relative;overflow:hidden;background:#f2f2f2;aspect-ratio:1.6}.cd .pi img{width:100%;height:100%;object-fit:cover;object-position:top;display:block;transition:transform .4s}
+.cd .pi{position:relative;overflow:hidden;background:#f2f2f2;aspect-ratio:1.82}.cd .pi img{width:100%;height:100%;object-fit:cover;object-position:top;display:block;transition:transform .4s}
 .cd .pi img.nt{transform:scale(1.32);object-position:center}.cd:hover .pi img{transform:scale(1.04)}.cd:hover .pi img.nt{transform:scale(1.36)}
 .cd .pi.art{background:#f4f4f4}.cd .pi canvas{position:absolute;inset:0;width:100%;height:100%;transition:opacity .15s}
 .cd p{margin-top:8px;font-size:12px;color:#333;text-wrap:pretty}.cd em{display:flex;flex-wrap:wrap;gap:4px;margin-top:8px;font-style:normal}.cd em span{display:inline-flex;align-items:center;gap:5px;font-size:10px;color:#666;padding:3px 7px 3px 5px;box-shadow:inset 0 0 0 1px #e3e3e3;border-radius:999px}.cd em img{width:11px;height:11px}.cd em svg{width:11px;height:11px}
@@ -69,36 +69,36 @@ const I={
  'кейс':'<svg viewBox="0 0 16 16"><path d="M3 3h10v10H3zM6 6h4M6 9h4"/></svg>','сайт':'<svg viewBox="0 0 16 16"><circle cx="8" cy="8" r="6"/><path d="M2 8h12M8 2c2 2 2 10 0 12M8 2c-2 2-2 10 0 12"/></svg>','Behance':'<img src="https://cdn.simpleicons.org/behance" alt="">','Instagram':'<img src="https://cdn.simpleicons.org/instagram" alt="">'};
 // [название, описание, картинка, ссылка, что посмотреть, что я делала, на чём, тип]
 const P=[
- ['Удачный посёлок','Сайт коттеджного посёлка: 30+ страниц за 17 дней, админ-панель, amoCRM, SEO.','pj2/udachniy.jpg','case-udachniy.html','кейс',['вёрстка'],'Код','многостраничный'],
- ['Acquire','Сайт международного digital-агентства: структура, UI/UX, WordPress.','pj2/acqcover.jpg','case-acquire.html','кейс',['дизайн','вёрстка'],'WordPress','многостраничный'],
- ['Morncoffee','Кофейня Sober Rave Coffee: идея, айдентика, дизайн и разработка. 2 награды.','pj2/morn.jpg','case-morncoffee.html','кейс',['дизайн','вёрстка'],'Код','лендинг'],
- ['Alekhin’s Home','Агентство недвижимости в Батуми.','pj2/alekhins.jpg','https://alekhins-home.com/','сайт',['дизайн','вёрстка'],'Tilda','многостраничный'],
- ['Стивен Кинг','Лонгрид о Стивене Кинге.','pj/king.jpg','https://stephenking-site.tilda.ws/','сайт',['дизайн','вёрстка'],'Tilda','лендинг'],
- ['SA Adventures','Сайт туров по Южной Африке.','shots/south-african.jpg','https://south-african-adventures.tilda.ws/','сайт',['дизайн','вёрстка'],'Tilda','лендинг'],
- ['Фотограф из Вены','Сайт-портфолио фотографа в Вене.','pj/foto.jpg','https://deinfotograf.at/','сайт',['дизайн','контроль вёрстки'],'','многостраничный'],
- ['Торговый дом Громко','Производитель контейнеров.','pj2/tdgromko.jpg','https://tdgromko.ru/','сайт',['дизайн','контроль вёрстки'],'','многостраничный'],
- ['DGM Contracting','Архитектурное агентство в Дубае.','pj/arch.jpg','https://www.dgmcontractingllc.com/','сайт',['дизайн','контроль вёрстки'],'','многостраничный'],
- ['ClayPaky Россия','Официальный портал ClayPaky в России, около 30 страниц.','pj2/claypaky.jpg','https://claypaky.ru/','сайт',['дизайн'],'','многостраничный'],
- ['Школа английского','Сайт онлайн-школы английского языка.','pj/eng.jpg','https://www.behance.net/gallery/211345163/Website-for-online-English-school-Web-design','Behance',['дизайн'],'','лендинг'],
- ['Gromkom','Доработки сайта международного производителя.','pj2/gromkom.jpg','https://ru.gromkom.com/','сайт',['доработки'],'WordPress','многостраничный'],
- ['Triple-P','Новые разделы, блоки и правки.','pj2/triplep.jpg','https://triple-p.ru/','сайт',['доработки'],'WordPress','многостраничный'],
- ['E-dictum','Сайт маркетингового агентства.','pj2/edictum.jpg','https://e-dictum.ru/','сайт',['дизайн','контроль вёрстки'],'','многостраничный'],
- ['Woodslab','Мебель из массива: дизайн и вёрстка на Tilda.','pj2/woodslab.jpg','https://wood-slab-site.tilda.ws/','сайт',['дизайн','вёрстка'],'Tilda','лендинг'],
- ['Skillbox: реферальная программа','Сайт реферальной программы Skillbox.','pj2/skillbox.jpg','https://go.skillbox.ru/referral/','сайт',['вёрстка'],'Код','лендинг'],
- ['Sarma','Мебельный магазин (студия iBrush), карточки с конфигуратором.','pj2/sarma.jpg','https://sarmamebel.ru/','сайт',['вёрстка'],'Код','многостраничный'],
- ['Кассиопея','Ювелирный магазин (студия iBrush).','pj2/cassiopea.jpg','https://cassiopea.ru/','сайт',['вёрстка'],'Код','многостраничный'],
- ['Egis Pro','Сайт компании (студия iBrush).','pj2/egispro.jpg','https://egispro.ru/','сайт',['вёрстка'],'Код','многостраничный'],
- ['Стиль кухни','Производитель кухонь (студия iBrush).','pj2/stilkuhni.jpg','https://www.stilkuhni.ru/','сайт',['вёрстка'],'Код','многостраничный'],
- ['Hi-End Performance','Логотип и дизайн сайта на Tilda.','pj2/hiend.jpg','','в работе',['дизайн'],'Tilda','лендинг'],
- ['Бутик-отель','Дизайн сайта бутик-отеля.','pj2/hotel.jpg','','',['дизайн'],'','лендинг'],
- ['Catalyst','Ивент-агентство: главная и визуал с нейросетями.','pj2/catalyst.jpg','https://catalystrussia.ru/','сайт',['дизайн'],'','лендинг'],
- ['Sovere','Дизайн интернет-магазина.','pj2/sovere.jpg','https://www.behance.net/gallery/212905401/SOVERE-Online-Store-Design','Behance',['дизайн'],'','многостраничный'],
- ['Питомник кошек','Дизайн сайта питомника кошек.','pj2/cattery.jpg','https://www.behance.net/gallery/219458263/Website-design-for-a-cats-cattery','Behance',['дизайн'],'','лендинг'],
- ['Vip-Gid Турция','Таплинк для гида по Турции — дизайн за 4 дня.','pj2/vipgid.jpg','https://vipgidistanbul.taplink.ws/','сайт',['дизайн'],'','лендинг'],
+ ['Удачный посёлок','Сайт коттеджного посёлка: 30+ страниц за 17 дней, админ-панель, amoCRM, SEO.','pj2/udachniy.webp','case-udachniy.html','кейс',['вёрстка'],'Код','многостраничный'],
+ ['Acquire','Сайт международного digital-агентства: структура, UI/UX, WordPress.','pj2/acqcover.webp','case-acquire.html','кейс',['дизайн','вёрстка'],'WordPress','многостраничный'],
+ ['Morncoffee','Кофейня Sober Rave Coffee: идея, айдентика, дизайн и разработка. 2 награды.','pj2/morn.webp','case-morncoffee.html','кейс',['дизайн','вёрстка'],'Код','лендинг'],
+ ['Alekhin’s Home','Агентство недвижимости в Батуми.','pj2/alekhins.webp','https://alekhins-home.com/','сайт',['дизайн','вёрстка'],'Tilda','многостраничный'],
+ ['Стивен Кинг','Лонгрид о Стивене Кинге.','pj/king.webp','https://stephenking-site.tilda.ws/','сайт',['дизайн','вёрстка'],'Tilda','лендинг'],
+ ['SA Adventures','Сайт туров по Южной Африке.','shots/south-african.webp','https://south-african-adventures.tilda.ws/','сайт',['дизайн','вёрстка'],'Tilda','лендинг'],
+ ['Фотограф из Вены','Сайт-портфолио фотографа в Вене.','pj/foto.webp','https://deinfotograf.at/','сайт',['дизайн','контроль вёрстки'],'','многостраничный'],
+ ['Торговый дом Громко','Производитель контейнеров.','pj2/tdgromko.webp','https://tdgromko.ru/','сайт',['дизайн','контроль вёрстки'],'','многостраничный'],
+ ['DGM Contracting','Архитектурное агентство в Дубае.','pj/arch.webp','https://www.dgmcontractingllc.com/','сайт',['дизайн','контроль вёрстки'],'','многостраничный'],
+ ['ClayPaky Россия','Официальный портал ClayPaky в России, около 30 страниц.','pj2/claypaky.webp','https://claypaky.ru/','сайт',['дизайн'],'','многостраничный'],
+ ['Школа английского','Сайт онлайн-школы английского языка.','pj/eng.webp','https://www.behance.net/gallery/211345163/Website-for-online-English-school-Web-design','Behance',['дизайн'],'','лендинг'],
+ ['Gromkom','Доработки сайта международного производителя.','pj2/gromkom.webp','https://ru.gromkom.com/','сайт',['доработки'],'WordPress','многостраничный'],
+ ['Triple-P','Новые разделы, блоки и правки.','pj2/triplep.webp','https://triple-p.ru/','сайт',['доработки'],'WordPress','многостраничный'],
+ ['E-dictum','Сайт маркетингового агентства.','pj2/edictum.webp','https://e-dictum.ru/','сайт',['дизайн','контроль вёрстки'],'','многостраничный'],
+ ['Woodslab','Мебель из массива: дизайн и вёрстка на Tilda.','pj2/woodslab.webp','https://wood-slab-site.tilda.ws/','сайт',['дизайн','вёрстка'],'Tilda','лендинг'],
+ ['Skillbox: реферальная программа','Сайт реферальной программы Skillbox.','pj2/skillbox.webp','https://go.skillbox.ru/referral/','сайт',['вёрстка'],'Код','лендинг'],
+ ['Sarma','Мебельный магазин (студия iBrush), карточки с конфигуратором.','pj2/sarma.webp','https://sarmamebel.ru/','сайт',['вёрстка'],'Код','многостраничный'],
+ ['Кассиопея','Ювелирный магазин (студия iBrush).','pj2/cassiopea.webp','https://cassiopea.ru/','сайт',['вёрстка'],'Код','многостраничный'],
+ ['Egis Pro','Сайт компании (студия iBrush).','pj2/egispro.webp','https://egispro.ru/','сайт',['вёрстка'],'Код','многостраничный'],
+ ['Стиль кухни','Производитель кухонь (студия iBrush).','pj2/stilkuhni.webp','https://www.stilkuhni.ru/','сайт',['вёрстка'],'Код','многостраничный'],
+ ['Hi-End Performance','Логотип и дизайн сайта на Tilda.','pj2/hiend.webp','','в работе',['дизайн'],'Tilda','лендинг'],
+ ['Бутик-отель','Дизайн сайта бутик-отеля.','pj2/hotel.webp','','',['дизайн'],'','лендинг'],
+ ['Catalyst','Ивент-агентство: главная и визуал с нейросетями.','pj2/catalyst.webp','https://catalystrussia.ru/','сайт',['дизайн'],'','лендинг'],
+ ['Sovere','Дизайн интернет-магазина.','pj2/sovere.webp','https://www.behance.net/gallery/212905401/SOVERE-Online-Store-Design','Behance',['дизайн'],'','многостраничный'],
+ ['Питомник кошек','Дизайн сайта питомника кошек.','pj2/cattery.webp','https://www.behance.net/gallery/219458263/Website-design-for-a-cats-cattery','Behance',['дизайн'],'','лендинг'],
+ ['Vip-Gid Турция','Таплинк для гида по Турции — дизайн за 4 дня.','pj2/vipgid.webp','https://vipgidistanbul.taplink.ws/','сайт',['дизайн'],'','лендинг'],
 ];
 const C=document.getElementById('cat'),TAG={'кейс':'кейс →','сайт':'сайт ↗','Behance':'Behance ↗','Instagram':'Instagram* ↗'},chip=v=>`<span>${I[v]||''}${v}</span>`;
 C.innerHTML=P.map(([n,d,im,u,t,rs,pl,ty],i)=>{const ext=u&&!u.startsWith('case-'),tag=u?'a':'div',href=u?` href="${u}"${ext?' target="_blank" rel="noopener"':''}`:'';
- return `<${tag} class="cd" data-t="${t}" data-r="${rs.join('|')}" data-p="${pl}" data-y="${ty}"${href}><span class="lb"><span>${String(i+1).padStart(3,'0')} ${n}</span><b>${u?TAG[t]:(t==='в работе'?'в работе':'')}</b></span><div class="pi${im?'':' art'}" data-s="${i+3}">${im?`<img src="${A+im}" alt="${n} — ${d}" loading="lazy" class="${im.startsWith('pj/')&&im!=='pj/coffee.jpg'?'nt':''}">`:''}</div><p>${d}</p><em>${rs.map(chip).join('')}${pl?chip(pl):''}</em></${tag}>`}).join('')+'<p class="empty" id="emp">Таких проектов пока нет — сбросьте фильтр.</p>';
+ return `<${tag} class="cd" data-t="${t}" data-r="${rs.join('|')}" data-p="${pl}" data-y="${ty}"${href}><span class="lb"><span>${String(i+1).padStart(3,'0')} ${n}</span><b>${u?TAG[t]:(t==='в работе'?'в работе':'')}</b></span><div class="pi${im?'':' art'}" data-s="${i+3}">${im?`<img src="${A+im}" alt="${n} — ${d}" loading="lazy" class="${im.startsWith('pj/')&&im!=='pj/coffee.webp'?'nt':''}">`:''}</div><p>${d}</p><em>${rs.map(chip).join('')}${pl?chip(pl):''}</em></${tag}>`}).join('')+'<p class="empty" id="emp">Таких проектов пока нет — сбросьте фильтр.</p>';
 // фильтры с количеством проектов
 const F={t:'',r:'',p:'',y:''},ALL='все',G={r:['дизайн','вёрстка','доработки','контроль вёрстки'],p:['Код','Tilda','WordPress'],y:['лендинг','многостраничный'],t:['кейс','сайт','Behance','в работе']},NM={'кейс':'подробный кейс','сайт':'живой сайт','Behance':'Behance','Instagram':'Instagram*','дизайн':'только макет','в работе':'в работе'};
 const has=(k,c,v)=>k==='r'?c.dataset.r.split('|').includes(v):c.dataset[k]===v;

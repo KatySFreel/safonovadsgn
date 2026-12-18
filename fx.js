@@ -85,3 +85,22 @@
   document.addEventListener('click', e => { if (e.target.closest('[data-xp]')) { e.preventDefault(); xpOpen() } });
   addEventListener('keydown', e => { if (e.key === 'Escape' && xd && xd.classList.contains('on')) xpClose() });
 })();
+
+/* типограф: без висящих предлогов, союзов, чисел и тире */
+(() => {
+  const W = 'в|во|без|до|из|к|ко|на|над|о|об|обо|от|по|под|при|про|с|со|у|за|для|и|а|но|да|не|ни|или|же|ли|бы|что|как|из-за|a|an|the|of|to|in|on|at|by|for|and|or|is|i';
+  const re1 = new RegExp('(^|[\\s\\u00a0(«"])(' + W + ') ', 'giu');
+  const fix = t => t
+    .replace(re1, '$1$2\u00a0').replace(re1, '$1$2\u00a0')
+    .replace(/(\d[\d+%–-]*) (?=[^\s\d])/g, '$1\u00a0')
+    .replace(/ ([—–])/g, '\u00a0$1');
+  const SKIP = /^(SCRIPT|STYLE|TEXTAREA|INPUT|CODE|PRE|SVG)$/;
+  const run = root => {
+    const w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, { acceptNode: n => n.parentNode && !SKIP.test(n.parentNode.nodeName) && /\S \S/.test(n.data) ? 1 : 2 });
+    let n; while ((n = w.nextNode())) { const v = fix(n.data); if (v !== n.data) n.data = v; }
+  };
+  const go = () => run(document.body);
+  document.readyState === 'loading' ? addEventListener('DOMContentLoaded', go) : go();
+  addEventListener('load', go);
+  const P = new Set(); new MutationObserver(ms => { const was = P.size; ms.forEach(m => m.addedNodes.forEach(x => { const e = x.nodeType === 1 ? x : x.parentNode; if (e) P.add(e) })); if (!was && P.size) requestAnimationFrame(() => { P.forEach(e => e.isConnected && run(e)); P.clear() }) }).observe(document.documentElement, { childList: true, subtree: true });
+})();

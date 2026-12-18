@@ -1,7 +1,7 @@
 // общее для внутренних страниц: футер как на главной, сетка по Cmd/Ctrl+G, кнопки в Telegram, пиксельная иллюстрация
 (() => {
   const A = 'assets/', EN = document.documentElement.lang === 'en', P = EN ? 'en-' : '';
-  const SHOTS = ['pj2/udachniy.jpg', 'pin/w21.jpg', 'pj2/acqcover.jpg', 'pin/w2.jpg', 'pj2/morn.jpg', 'pin/w26.jpg', 'pj2/alekhins.jpg', 'pin/w9.jpg', 'pj2/claypaky.jpg', 'pin/w11.jpg', 'pj2/woodslab.jpg', 'pin/w27.jpg', 'pj2/catalyst.jpg', 'pin/w46.jpg', 'pj2/sovere.jpg', 'pin/w31.jpg', 'mc/b8.webp', 'pin/w13.jpg', 'pj2/tdgromko.jpg', 'pin/w29.jpg', 'pin/w43.jpg', 'pin/w3.jpg', 'pin/w1.jpg', 'pin/w14.jpg'];
+  const SHOTS = ['pj2/udachniy.webp', 'pin/w21.webp', 'pj2/acqcover.webp', 'pin/w2.webp', 'pj2/morn.webp', 'pin/w26.webp', 'pj2/alekhins.webp', 'pin/w9.webp', 'pj2/claypaky.webp', 'pin/w11.webp', 'pj2/woodslab.webp', 'pin/w27.webp', 'pj2/catalyst.webp', 'pin/w46.webp', 'pj2/sovere.webp', 'pin/w31.webp', 'mc/b8.webp', 'pin/w13.webp', 'pj2/tdgromko.webp', 'pin/w29.webp', 'pin/w43.webp', 'pin/w3.webp', 'pin/w1.webp', 'pin/w14.webp'];
   document.head.insertAdjacentHTML('beforeend', `<style>
 .sfoot{position:relative;height:100vh;margin:16vh calc(50% - 50vw) -8vh;background:#111;color:#fff;overflow:hidden;display:flex;flex-direction:column;justify-content:center;text-align:center;padding:0 2vw}
 .sfoot::after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(circle,rgba(255,255,255,.2) 1px,transparent 1.5px) calc(100vw/-28) calc(100vh/-24)/calc(100vw/14) calc(100vh/12) fixed}
