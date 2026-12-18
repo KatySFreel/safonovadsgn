@@ -32,7 +32,7 @@
   const bind = () => document.querySelectorAll('.top nav a,.top nav span,.top .back,.foot a,.sfoot .ft a,#mm nav a').forEach(e => { if (e._sb || e.classList.contains('btn')) return; e._sb = 1; e.addEventListener('mouseenter', () => scr(e)) });
   bind(); addEventListener('load', bind);
   // 3. «наверх» работает всегда
-  document.addEventListener('click', e => { const a = e.target.closest('a.up,[data-up]'); if (!a) return; e.preventDefault(); scrollTo({ top: 0, behavior: 'smooth' }) });
+  document.addEventListener('click', e => { const a = e.target.closest('a.up,[data-up]'); if (!a) return; e.preventDefault(); if (window.smoothTo) return smoothTo(0); const y0 = scrollY, t0 = performance.now(), D = Math.min(1100, 450 + y0 / 20); (function f(t) { const k = Math.min(1, (t - t0) / D); scrollTo(0, Math.round(y0 * Math.pow(1 - k, 3))); if (k < 1) requestAnimationFrame(f) })(t0) });
   // 4. RU/EN — тоже через пиксельный переход
   document.addEventListener('click', e => {
     const a = e.target.closest('.lang a[href]'); if (!a || e.defaultPrevented || e.metaKey || e.ctrlKey) return;
@@ -101,7 +101,7 @@
 @media (max-width:760px){.drw .pn{width:100vw;transform:translateY(102%);padding:26px 22px 30px!important;border-radius:0}.drw.on .pn{transform:none}.drw .pg{width:100vw}.drw .dim{background:rgba(17,17,17,.75)}.drw .pn{top:auto!important;bottom:0;max-height:86vh;max-height:86dvh;padding-bottom:calc(26px + env(safe-area-inset-bottom))!important;-webkit-overflow-scrolling:touch}.drw{height:100vh;height:100dvh}.drw .dim{touch-action:none}.drw .pg{overflow:hidden}.drw .x{right:0!important;width:48px!important;height:48px!important}}
 .drw .pn{font:400 14px/1.4 'IBM Plex Mono',monospace;color:#111;text-align:left}.drw .pn p{margin:0 0 10px}.drw .ex{font:500 18px/1.3 'Inter Tight',sans-serif;color:#2f3cff}.drw .hd{display:flex;justify-content:space-between;align-items:baseline;gap:16px;margin:12px 0 22px}.drw .hd h3{margin:0}.drw .hd .pr2{margin:0;white-space:nowrap}.drw .c>p{line-height:1.65;margin-bottom:6px}.drw .lb2{margin:34px 0 12px}.drw .dd{padding:15px 0;gap:6px 18px}.drw .dd p{line-height:1.6}.drw li{padding:10px 0 10px 24px}.drw li::before{top:16px}.drw .w{line-height:1.6}.drw .ex{margin-top:4px}.drw .btn{margin-top:32px}
 #xdrw .bx{display:contents}@media (max-width:760px){#xdrw .bx{display:block;position:absolute;left:0;right:0;bottom:0;z-index:1}#xdrw .bx .pn{position:relative!important;top:auto!important;bottom:auto!important;right:auto!important;width:100%!important;max-height:86vh;max-height:86dvh}#xdrw .bx .x{position:absolute!important;top:-48px!important;right:0!important;width:48px!important;height:48px!important}#xdrw .bx .pg{position:absolute!important;top:0!important;left:0!important;right:0!important;bottom:0!important;width:auto!important;overflow:hidden}}
-.xlock,.xlock body{overflow:hidden!important;overscroll-behavior:none}
+.xlock,.xlock body,html:has(.drw.on),html:has(.drw.on) body{overflow:hidden!important;overscroll-behavior:none}
 .xtag{display:inline-block;margin-left:8px;padding:3px 7px;border-radius:999px;background:#2f3cff;color:#fff;font:500 10px/1 'IBM Plex Mono',monospace;vertical-align:middle}
 .nfo2{display:inline-grid;place-items:center;flex:none;width:18px;height:18px;margin-left:6px;border-radius:50%;letter-spacing:0;font-style:normal;text-indent:0;background:#fff;color:#111;font:600 11px/1 'Inter Tight';vertical-align:middle}`;
   document.head.append(ps);
@@ -120,6 +120,16 @@
     cs.forEach(x => x.classList.add('on')); d.classList.add('on'); cs.sort(() => Math.random() - .5).forEach((x, i) => setTimeout(() => x.classList.remove('on'), 180 + i / cs.length * 520))
   };
   window.xpOpen = xpOpen;
+  // пока попап открыт, палец листает только сам попап, а не страницу
+  let ty = 0;
+  addEventListener('touchstart', e => { ty = e.touches[0].clientY }, { passive: true });
+  addEventListener('touchmove', e => {
+    if (!document.querySelector('.drw.on')) return;
+    const pn = e.target.closest && e.target.closest('.drw.on .pn');
+    if (!pn) { e.preventDefault(); return }
+    const dy = e.touches[0].clientY - ty, top = pn.scrollTop <= 0, end = pn.scrollTop + pn.clientHeight >= pn.scrollHeight - 1;
+    if ((dy > 0 && top) || (dy < 0 && end)) e.preventDefault();
+  }, { passive: false });
   document.addEventListener('click', e => { if (e.target.closest('[data-xp]')) { e.preventDefault(); xpOpen() } });
 })();
 
