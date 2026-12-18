@@ -98,9 +98,15 @@ body{color:#111;font:14px/1.45 'IBM Plex Mono',monospace;-webkit-font-smoothing:
 #trail{position:fixed;inset:0;width:100vw;height:100vh;pointer-events:none;z-index:9998}
 @media (pointer:coarse){#cur,#trail{display:none}}
 #cur.inv{background:#fff}#cur.inv.hov{background:rgba(255,255,255,.3)}
+.big{font-size:7vw!important;top:16vh!important}.big small{font-size:.4em}
+.stg{position:absolute;left:calc(2vw + (96vw - 260px)/14 + 20px);top:38vh;max-width:70vw}.stg small{display:block;color:#2f3cff;font:500 13px/1 'IBM Plex Mono',monospace;margin-bottom:2vh}
+.stg b{display:block;font:600 9vw/.9 'Inter Tight';letter-spacing:-.06em}.stg p{margin-top:2vh;font-size:18px;color:#555}
+.stg.in b,.stg.in p{animation:stin .7s cubic-bezier(.2,.7,.2,1)}@keyframes stin{from{opacity:0;filter:blur(12px);transform:translateY(20px)}}
+.ms b{font-size:15px}
+@media (max-width:760px){.big{font-size:18vw!important;top:auto!important}.stg{position:relative;left:auto;top:auto;margin:4vh 0}.stg b{font-size:13vw}.ms.cur{display:none!important}}
 </style></head><body>
 <svg width="0" height="0" style="position:absolute"><filter id="pencil" x="-10%" y="-10%" width="120%" height="120%"><feTurbulence type="fractalNoise" baseFrequency="1.4" numOctaves="2" seed="3" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="1.6" result="d"/><feColorMatrix in="n" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -1.6 1.5" result="grain"/><feComposite in="d" in2="grain" operator="in"/></filter></svg>
-<div class="top"><a class="logo" href="index.html">safonovadsgn</a><nav><span>задача</span><span>процесс</span><span>результат</span></nav><span class="tr"><a class="live2" href="#" target="_blank" rel="noopener">сайт ↗</a><a class="btn btn--sm" href="index.html#hook">Хочу так же →</a></span></div>
+<div class="top"><a class="logo" href="index.html">safonovadsgn</a><nav><span>задача</span><span>процесс</span><span>результат</span></nav><span class="tr"><a class="live2" href="#" target="_blank" rel="noopener">сайт ↗</a></span></div>
 
 <header class="hero">
   <span class="lbl">001 · разработка по макетам</span>
@@ -134,6 +140,7 @@ body{color:#111;font:14px/1.45 'IBM Plex Mono',monospace;-webkit-font-smoothing:
 <section class="proc" id="proc"><div class="pst">
   <h2 class="h2">Процесс</h2><p style="color:#555;margin-top:14px">17 дней — каждая точка это день работы.</p>
   <div class="big"><span id="dn">01</span><small> день</small></div>
+  <div class="stg"><small id="sn">этап 01</small><b id="st"></b><p id="sd"></p></div>
   <div class="days" id="days"></div>
 </div></section>
 
@@ -178,7 +185,7 @@ M.forEach(([d,t,s])=>days.insertAdjacentHTML('beforeend',`<div class="ms" data-d
 if(NT>ND)days.insertAdjacentHTML('beforeend',`<div class="ms dl on" style="left:${(NT-.5)/NT*100}%"><b>10 декабря</b><small>дедлайн</small></div>`);
 const dots=$$('#days i'),ms=$$('.ms[data-d]'),proc=$('#proc');let last=-1;
 (function f(){const r=proc.getBoundingClientRect(),q=cl(-r.top/(r.height-innerHeight)),k=Math.min(ND-1,Math.floor(q*(ND+.99)));
- if(k!==last){last=k;dots.forEach((d,i)=>d.classList.toggle('on',i<=k&&i<ND));ms.forEach(m=>m.classList.toggle('on',+m.dataset.d<=k));const cu=ms.filter(m=>+m.dataset.d<=k).pop();ms.forEach(m=>m.classList.toggle('cur',m===cu));$('#dn').textContent=String(k+1).padStart(2,'0')}
+ if(k!==last){last=k;dots.forEach((d,i)=>d.classList.toggle('on',i<=k&&i<ND));ms.forEach(m=>m.classList.toggle('on',+m.dataset.d<=k));const cu=ms.filter(m=>+m.dataset.d<=k).pop();ms.forEach(m=>m.classList.toggle('cur',m===cu));$('#dn').textContent=String(k+1).padStart(2,'0');if(cu&&$('#st').textContent!==cu.querySelector('b').textContent){const g=$('.stg');g.classList.remove('in');void g.offsetWidth;$('#st').textContent=cu.querySelector('b').textContent;$('#sd').textContent=cu.querySelector('small').textContent;$('#sn').textContent='этап '+String(ms.indexOf(cu)+1).padStart(2,'0')+' / '+String(ms.length).padStart(2,'0');g.classList.add('in')}}
  requestAnimationFrame(f)})();
 // следующий кейс по скроллу
 (()=>{const n=$('#next');let done=0;(function f(){const r=n.getBoundingClientRect(),q=cl(-r.top/(r.height-innerHeight));n.style.setProperty('--q',q);n.style.setProperty('--b',cl(1-q*2.2));

@@ -228,28 +228,35 @@ body{color:#111;font:14px/1.4 'IBM Plex Mono',monospace;-webkit-font-smoothing:a
 .code i.k{position:relative}.code i.k::after{content:'';position:absolute;left:100%;top:.15em;width:.55em;height:1.1em;background:#8fa0ff;animation:blink 1s steps(1) infinite}
 @keyframes blink{50%{opacity:0}}
 .wr{clip-path:inset(-20% 100% -20% -5%);transition:clip-path 1.6s cubic-bezier(.45,.1,.3,1)}.wr.draw{clip-path:inset(-20% -5% -20% -5%)}
-#nm{position:relative}.goo{position:absolute;left:0;top:0;width:var(--gs,9vw);height:var(--gs,9vw);margin:calc(var(--gs,9vw)/-2) 0 0 calc(var(--gs,9vw)/-2);border-radius:50%;background:currentColor;pointer-events:none;scale:0;transition:scale .45s cubic-bezier(.3,1.4,.5,1)}.goo.on{scale:1}
-#gridov{position:fixed;inset:0;z-index:9990;pointer-events:none;padding:0 2vw;display:none;grid-template-columns:repeat(12,1fr);column-gap:20px}
+#nm{position:relative;display:inline-block}
+.fu{position:absolute;left:0;top:0;font:inherit;letter-spacing:inherit;color:inherit;white-space:nowrap;pointer-events:none;-webkit-text-stroke:.075em currentColor;filter:blur(5px);opacity:0;transition:opacity .5s;
+ -webkit-mask:radial-gradient(circle var(--fr,15vw) at var(--x,50%) var(--y,50%),#000 25%,transparent 100%);mask:radial-gradient(circle var(--fr,15vw) at var(--x,50%) var(--y,50%),#000 25%,transparent 100%)}
+.fu.on{opacity:1}#big2 .fu{width:100%;text-align:inherit}
+#gridov{position:fixed;inset:0;z-index:9990;pointer-events:none;padding:0 2vw;display:none;grid-template-columns:repeat(14,1fr);column-gap:var(--gut)}
 #gridov.on{display:grid}#gridov i{background:rgba(255,0,0,.08);box-shadow:inset 1px 0 rgba(255,0,0,.55),inset -1px 0 rgba(255,0,0,.55)}
 #gridov::after{content:'';position:fixed;left:50%;top:0;bottom:0;border-left:1px dashed rgba(255,0,0,.6)}
 #gridbtn{position:fixed;left:2vw;bottom:2vh;z-index:9991;padding:8px 12px;border-radius:999px;background:#ff2d2d;color:#fff;font:500 12px/1 'Inter Tight';border:0;cursor:pointer}
 @media (max-width:760px){#gridov{padding:0 4vw;grid-template-columns:repeat(4,1fr);column-gap:12px}}
-:root{--m:2vw;--gut:20px;--col:calc((100vw - 2*var(--m) - 11*var(--gut))/12);--step:calc(var(--col) + var(--gut))}
-@media (min-width:761px){.cell{width:calc(2*var(--col) + var(--gut));left:calc(var(--m) + (var(--c) - 1)*2*var(--step))}.blk{width:calc(3*var(--col) + 2*var(--gut))}
+:root{--m:2vw;--gut:20px;--col:calc((100vw - 2*var(--m) - 13*var(--gut))/14);--step:calc(var(--col) + var(--gut))}
+.g{grid-template-columns:repeat(14,1fr)!important;column-gap:var(--gut)!important}
+@media (min-width:761px){.cell{width:calc(2*var(--col) + var(--gut));left:calc(var(--m) + 2*var(--c)*var(--step))}.blk{width:calc(4*var(--col) + 3*var(--gut))}
 body{background-position:calc(var(--m) - var(--step)/2) calc(100vh/-24)!important;background-size:var(--step) calc(100vh/12)!important}}
+.xtag{display:inline-block;vertical-align:middle;margin-left:10px;padding:4px 8px;border-radius:999px;background:#2f3cff;color:#fff;font:500 11px/1 'IBM Plex Mono',monospace;letter-spacing:0}
+.xp-row h3{color:#fff}
+.xp{display:inline-block;margin:26px 0 0;padding:7px 12px;border-radius:999px;box-shadow:inset 0 0 0 1.5px #2f3cff;color:#2f3cff;font:500 13px/1 'Inter Tight';transition:background .2s,color .2s}.xp:hover{background:#2f3cff;color:#fff}
 </style></head><body>
 <svg width="0" height="0" style="position:absolute">
  <filter id="pencil" x="-10%" y="-10%" width="120%" height="120%"><feTurbulence type="fractalNoise" baseFrequency="1.4" numOctaves="2" seed="3" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="1.6" result="d"/><feColorMatrix in="n" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -1.6 1.5" result="grain"/><feComposite in="d" in2="grain" operator="in"/></filter>
  <filter id="melt" x="-20%" y="-60%" width="140%" height="220%"><feGaussianBlur stdDeviation="9"/><feColorMatrix values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 7 -2.6"/></filter>
 </svg>
-<div class="top"><a class="logo" href="v2.html" onclick="event.preventDefault();scrollTo({top:0,behavior:'smooth'})">safonovadsgn</a><nav id="nav"><span>работы</span><span>услуги</span><span>цены</span><span>обо мне</span></nav><a class="btn btn--sm">Прислать макет →</a></div>
+<div class="top"><a class="logo" href="index.html" onclick="event.preventDefault();scrollTo({top:0,behavior:'smooth'})">safonovadsgn</a><nav id="nav"><span>работы</span><span>услуги</span><span>цены</span><span>обо мне</span></nav><a class="btn btn--sm">Прислать макет →</a></div>
 
-<section class="scene" style="height:520vh"><div class="stage" id="s1">
+<section class="scene" style="height:600vh"><div class="stage" id="s1">
   <div class="name" id="name"><span id="nm">safonova</span></div>
   <div class="hero" id="hero">
     <small>Екатерина Сафонова — фронтенд-разработчица и дизайнер</small>
     <h1>Собираю сайты по вашим макетам так, что <span class="ul">разницу с&nbsp;Figma не&nbsp;найдёт даже автор<svg class="pen" id="und" viewBox="0 0 600 20" preserveAspectRatio="none"><path d="M4 12C150 4 380 7 596 9"/></svg></span></h1>
-    <div class="cta"><a class="btn">Прислать макет на оценку →</a><a class="btn btn--ghost">Смотреть работы</a>
+    <a class="xp" href="#prices">Новое: сайт за 2 дня →</a><div class="cta"><a class="btn">Прислать макет на оценку →</a><a class="btn btn--ghost">Смотреть работы</a>
       <div class="note pen" id="note">отвечу в течение дня<svg><path d="M4 14C18 6 36 8 54 20"/><path d="M54 20l-12-1M54 20l-4-11"/></svg></div></div>
   </div>
   <p class="side side--l" id="sl">Next.js · Nuxt · WordPress · Tilda</p>
@@ -270,7 +277,7 @@ body{background-position:calc(var(--m) - var(--step)/2) calc(100vh/-24)!importan
 </div></section>
 
 <!-- 4. процесс переноса: макет → вёрстка → сверка -->
-<section class="scene" id="craft" style="height:560vh"><div class="stage cstage">
+<section class="scene" id="craft" style="height:680vh"><div class="stage cstage">
   <div class="words" id="words"><span class="on">Макет</span><span>Вёрстка</span><span>Сверка</span></div>
   <div class="cdesc" id="cdesc"><p class="on">Разбираю ваш макет: сетку, отступы, шрифты и состояния.</p><p>Собираю чистым кодом — с адаптивом и анимациями.</p><p>Кладу макет поверх сайта и правлю, пока расхождение не станет нулевым.</p></div>
   <div class="win" id="fig"><header>udachniy.fig — Figma</header><div class="shot"><img src="assets/shots/udachniy-1.jpg" alt=""><div class="sel"><b>H1 · Inter 64/64</b></div><span class="gap">48</span></div></div>
@@ -281,13 +288,13 @@ body{background-position:calc(var(--m) - var(--step)/2) calc(100vh/-24)!importan
   <div class="diff" id="diff"><b><span id="px" style="all:unset">24</span> <small>px</small></b><span id="ok">совпадает с макетом на 100%<svg viewBox="0 0 40 34"><path d="M3 18l11 11L37 3"/></svg></span></div>
 </div></section>
 
-<section class="sec hook" id="hook"><div class="big" id="big">Пришлите макет</div>
-  <p>Пришлите ссылку на&nbsp;макет — в&nbsp;течение дня скажу сроки и&nbsp;стоимость.</p>
-  <div class="cta"><a class="btn">Прислать ссылку →</a><a class="btn btn--ghost">Написать в Telegram</a></div></section>
+<section class="sec hook" id="hook"><div class="big" id="big">Обсудим проект</div>
+  <p>Есть макет — пришлите ссылку, в&nbsp;течение дня скажу сроки и&nbsp;стоимость. Нет макета — сделаю дизайн с&nbsp;нуля.</p>
+  <div class="cta"><a class="btn">Обсудить проект →</a><a class="btn btn--ghost">Написать в Telegram</a></div></section>
 
 <section class="sec" id="rev"><div class="g">
-  <div class="rv" style="grid-column:1/6;position:relative"><h2 class="h2">Отзывы</h2><p class="rsub">дизайнеры, студии и заказчики — о работе со мной</p></div>
-  <div class="arr rv" style="grid-column:11/13;justify-self:end;align-self:end"><a>←</a><a>→</a></div></div>
+  <div class="rv" style="grid-column:1/7;position:relative"><h2 class="h2">Отзывы</h2><p class="rsub">дизайнеры, студии и заказчики — о работе со мной</p></div>
+  <div class="arr rv" style="grid-column:13/15;justify-self:end;align-self:end"><a>←</a><a>→</a></div></div>
   <div class="track" id="track">
     <div class="shotcard rvw"><p>«Сверстала 30+ страниц за 17 дней и сдала раньше дедлайна. Сайт один в один с макетом — даже анимации, которые я объяснял на пальцах.»</p><span><i></i><em><b>Илья</b><br>дизайнер, «Удачный посёлок»</em></span></div><div class="shotcard rvw"><p>«Впервые не пришлось писать правки на три листа. Катя сама замечает состояния и отступы, которые я забыла отрисовать.»</p><span><i></i><em><b>Марина</b><br>дизайнер интерфейсов</em></span></div><div class="shotcard rvw"><p>«Сделали сайт с нуля: дизайн, разработка, админка. Теперь цены и тексты меняем сами, без программиста.»</p><span><i></i><em><b>Олег</b><br>владелец, Morncoffee</em></span></div><div class="shotcard rvw"><p>«Отдаём Кате вёрстку клиентских проектов студии. Сроки называет сразу и в них попадает.»</p><span><i></i><em><b>Даша</b><br>арт-директор студии</em></span></div><div class="shotcard rvw"><p>«Подключила CRM и формы, заявки приходят. Объяснила по-человечески, что и зачем.»</p><span><i></i><em><b>Сергей</b><br>сайт-визитка</em></span></div><div class="shotcard rvw"><p>«Разобралась в чужом коде на WordPress и доработала сайт, ничего не сломав.»</p><span><i></i><em><b>Алина</b><br>маркетолог</em></span></div>
   </div></section>
@@ -302,9 +309,10 @@ body{background-position:calc(var(--m) - var(--step)/2) calc(100vh/-24)!importan
 </div></section>
 
 <section class="sec dark" id="prices"><div class="g">
-  <div class="rv" style="grid-column:1/5"><h2 class="h2">Цены</h2><p class="mut">Точную стоимость назову после макета. В&nbsp;КП всегда два варианта.</p><span class="bonus">−10% за ссылку на автора в футере</span><br><a class="btn pbtn">Рассчитать мой проект →</a></div>
-  <div class="rv" style="grid-column:6/13">
-    <div class="pr"><h3>Доработки<small>правки, новые блоки, интеграции</small></h3><i></i><b>от 2 000 ₽</b></div>
+  <div class="rv" style="grid-column:1/6"><h2 class="h2">Цены</h2><p class="mut">Точную стоимость назову после макета. В&nbsp;КП всегда два варианта.</p><span class="bonus">−10% за ссылку на автора в футере</span><br><a class="btn pbtn">Рассчитать мой проект →</a></div>
+  <div class="rv" style="grid-column:7/15">
+    <div class="pr xp-row"><h3>Экспресс-сайт за 2 дня<em class="xtag">новое</em><small>день — согласуем, день — делаем и запускаем; свой дизайн, с нейросетями</small></h3><i></i><b>25 тыс. ₽</b></div>
+<div class="pr"><h3>Доработки<small>правки, новые блоки, интеграции</small></h3><i></i><b>от 2 000 ₽</b></div>
     <div class="pr"><h3>Небольшой сайт<small>лендинг или сайт-визитка</small></h3><i></i><b>35–60 тыс. ₽</b></div>
     <div class="pr"><h3>Корпоративный<small>многостраничный сайт</small></h3><i></i><b>100–180 тыс. ₽</b></div>
     <div class="pr"><h3>Большой проект<small>дизайн и разработка, админка, CRM</small></h3><i></i><b>180–300 тыс. ₽</b></div>
@@ -312,14 +320,14 @@ body{background-position:calc(var(--m) - var(--step)/2) calc(100vh/-24)!importan
 
 <div class="mq"><div><span>Next.js</span><i>●</i><span>Nuxt</span><i>●</i><span>WordPress</span><i>●</i><span>Tilda</span><i>●</i><span>Figma</span><i>●</i><span>админки и CRM</span><i>●</i><span>Next.js</span><i>●</i><span>Nuxt</span><i>●</i><span>WordPress</span><i>●</i><span>Tilda</span><i>●</i><span>Figma</span><i>●</i><span>админки и CRM</span><i>●</i></div></div>
 <section class="sec"><div class="g">
-  <div class="rv" style="grid-column:1/4"><span class="lbl">IMG-000 Катя Сафонова</span><div class="ph">место для фото</div></div>
-  <div class="rv" style="grid-column:5/9"><h2 class="h2">Обо мне</h2><p class="big2">Я Катя — фронтенд-разработчик, которая успела поработать дизайнером. <span>Поэтому вижу макет <em class="circ">глазами автора<svg viewBox="0 0 220 70" preserveAspectRatio="none"><path d="M40 6C120 -2 216 12 213 36C210 62 58 70 14 52C-10 40 10 12 70 4"/></svg></em> и&nbsp;собираю его так, как он задуман.</span></p></div>
-  <dl class="facts rv" style="grid-column:10/13"><dt>опыт</dt><dd>5+ лет в IT, 1,5 года на фрилансе, 40+ проектов</dd><dt>работала в</dt><dd>Skillbox, iBrush</dd><dt>стек</dt><dd>Next.js, Nuxt, WordPress, Tilda, Figma</dd><dt>блог</dt><dd>«Дизайн-шкатулка» в Telegram</dd></dl>
+  <div class="rv" style="grid-column:1/5"><span class="lbl">IMG-000 Катя Сафонова</span><div class="ph">место для фото</div></div>
+  <div class="rv" style="grid-column:6/10"><h2 class="h2">Обо мне</h2><p class="big2">Я Катя — фронтенд-разработчик, которая успела поработать дизайнером. <span>Поэтому вижу макет <em class="circ">глазами автора<svg viewBox="0 0 220 70" preserveAspectRatio="none"><path d="M40 6C120 -2 216 12 213 36C210 62 58 70 14 52C-10 40 10 12 70 4"/></svg></em> и&nbsp;собираю его так, как он задуман.</span></p></div>
+  <dl class="facts rv" style="grid-column:12/15"><dt>опыт</dt><dd>5+ лет в IT, 1,5 года на фрилансе, 40+ проектов</dd><dt>работала в</dt><dd>Skillbox, iBrush</dd><dt>стек</dt><dd>Next.js, Nuxt, WordPress, Tilda, Figma</dd><dt>блог</dt><dd>«Дизайн-шкатулка» в Telegram</dd></dl>
 </div></section>
 
 <section class="sec"><div class="g">
-  <div class="rv" style="grid-column:1/5"><h2 class="h2">Вопросы</h2><p class="mut">Не нашли ответ? Задайте свой вопрос — отвечу в течение дня.</p><div class="qb"><a class="btn">Написать в Telegram →</a><a class="btn btn--ghost">На почту</a></div><p class="pen qn">можно просто прислать ссылку на макет<svg viewBox="0 0 50 40"><path d="M48 34C30 34 12 26 6 4"/><path d="M6 4l-3 12M6 4l10 7"/></svg></p></div>
-  <div class="rv" style="grid-column:6/13">
+  <div class="rv" style="grid-column:1/6"><h2 class="h2">Вопросы</h2><p class="mut">Не нашли ответ? Задайте свой вопрос — отвечу в течение дня.</p><div class="qb"><a class="btn">Написать в Telegram →</a><a class="btn btn--ghost">На почту</a></div><p class="pen qn">можно просто прислать ссылку на макет<svg viewBox="0 0 50 40"><path d="M48 34C30 34 12 26 6 4"/><path d="M6 4l-3 12M6 4l10 7"/></svg></p></div>
+  <div class="rv" style="grid-column:7/15">
     <div class="qa"><button class="q">Сколько времени займёт сайт?</button><div class="a"><div><p>Сроки называю после макета. Для ориентира: «Удачный посёлок» на 30+ страниц с админкой занял 17 дней.</p></div></div></div>
     <div class="qa"><button class="q">В макете нет мобильной версии — сделаете?</button><div class="a"><div><p>Да, спроектирую её сама в стилистике вашего дизайна.</p></div></div></div>
     <div class="qa"><button class="q">На чём делаете сайты?</button><div class="a"><div><p>Next.js, Nuxt, WordPress, Tilda — подберу под задачу и бюджет.</p></div></div></div>
@@ -351,12 +359,12 @@ function f(now){const p=prog(s1),W=innerWidth/100;
  S(nm,'filter',innerWidth<761?`blur(${(2+(1-intro)*30).toFixed(1)}px)`:`url(#melt) blur(${(12+(1-intro)*40).toFixed(1)}px)`);
  const o=seg(p,.03,.16);fade.forEach(e=>vis(e,1-o,-30*o));
  const s=ease(seg(p,.06,.26)),gh=ease(seg(p,.2,.28));
- name.style.transform=`translateY(${-10*s}vh) scale(${1-.3*s})`;name.style.opacity=(.1+.75*intro)*(1-.7*gh)*(1-seg(p,.62,.68));
- const w=1-seg(p,.6,.66);vis($('#b2'),seg(p,.28,.36)*w);
+ name.style.transform=`translateY(${-10*s}vh) scale(${1-.3*s})`;name.style.opacity=(.1+.75*intro)*(1-.7*gh)*(1-seg(p,.7,.76));
+ const w=1-seg(p,.68,.74);vis($('#b2'),seg(p,.28,.36)*w);
  cells.forEach((c,i)=>{const t=ease(seg(p,.3+i*.035,.4+i*.035));vis(c,t*w,(1-t)*24,(1-t)*12);const pw=c.querySelector('.pxa');if(pw){if(t*w>.25&&!c._px){c._px=1;pix(pw)}if(t*w<.02)c._px=0}});
- $('#hotnote').classList.toggle('draw',p>.42&&p<.62);
- vis($('#b3'),seg(p,.66,.7));
- doors.forEach((d,i)=>{const t=ease(seg(p,.68+i*.05,.78+i*.05));vis(d,t,(1-t)*20)});
+ $('#hotnote').classList.toggle('draw',p>.42&&p<.7);
+ vis($('#b3'),seg(p,.74,.78));
+ doors.forEach((d,i)=>{const t=ease(seg(p,.76+i*.04,.84+i*.04));vis(d,t,(1-t)*20)});
  // сцена переноса
  const q=prog($('#craft')),k=q<.33?0:q<.63?1:2;
  words.forEach((x,i)=>x.classList.toggle('on',i===k));descs.forEach((x,i)=>x.classList.toggle('on',i===k));
@@ -364,7 +372,7 @@ function f(now){const p=prog(s1),W=innerWidth/100;
  const MOB=innerWidth<761;S(fig,'transform',`translateX(${((MOB?4-110*b:28-25*b+49*c)*W).toFixed(1)}px)`);fig.style.opacity=1-c;
  S(brw,'transform',`translateX(${((MOB?110-106*b:110-58*b)*W).toFixed(1)}px)`);
  vis(code,seg(q,.4,.46)*(1-seg(q,.6,.66)));code.style.left=((innerWidth<761?4:38)*W)+'px';
- window._type&&_type((q-.44)/.26);
+ window._type&&_type((q-.42)/.16);
  ovl.style.opacity=c*(1-seg(q,.93,.98));ovl.style.transform=`translate(${off}px,${off*.5}px)`;
  vis(diff,c);px.textContent=Math.round(off);ok.classList.toggle('on',q>.93);
  // крючок и финал: текст наводится на резкость
@@ -486,13 +494,10 @@ function pxBlock(sec,color,bottom){sec.classList.add('pxs');sec.style.setPropert
  const C=[...code.querySelectorAll('i')];let last=-1;window._type=t=>{const n=Math.round(cl(t)*C.length);if(n===last)return;last=n;C.forEach((c,i)=>{c.classList.toggle('v',i<n);c.classList.toggle('k',i===n-1&&n<C.length)})}})();
 // надписи от руки пишутся слева направо, когда до них доскроллили
 (()=>{let L=$$('.pen:not(#note):not(.hn):not(.cell .pen),.bonus,.circ');L.forEach(x=>x.classList.add('wr'));const f=()=>{L=L.filter(x=>{const r=x.getBoundingClientRect();if(r.top<innerHeight*.82&&r.bottom>0){x.classList.add('draw');return false}return true});if(L.length)requestAnimationFrame(f)};f()})();
-// «safonova»: при наведении буквы съезжаются и сливаются
-// курсор-капля сливается с расплывшимся «safonova»
-(()=>{[[$('#nm'),'9vw'],[$('#big2'),'8vw']].forEach(([el,sz])=>{const g=document.createElement('i');g.className='goo';g.style.setProperty('--gs',sz);el.append(g);let x=0,y=0,tx=0,ty=0,on=0;
- addEventListener('mousemove',e=>{const r=el.getBoundingClientRect(),k=r.width/el.offsetWidth||1;on=e.clientX>r.left-40&&e.clientX<r.right+40&&e.clientY>r.top-40&&e.clientY<r.bottom+40&&+getComputedStyle(el.closest('.name')||el).opacity>.15;
-  tx=(e.clientX-r.left)/k;ty=(e.clientY-r.top)/k;g.classList.toggle('on',on)});
- (function f(){x+=(tx-x)*.16;y+=(ty-y)*.16;g.style.transform=`translate(${x.toFixed(1)}px,${y.toFixed(1)}px)`;requestAnimationFrame(f)})()})})();
-
+// «safonova»: под курсором буквы сливаются, как «объединение» в Figma
+(()=>{if(matchMedia('(pointer:coarse)').matches)return;[$('#nm'),$('#big2')].forEach(el=>{const f=document.createElement('i');f.className='fu';f.textContent='safonova';f.setAttribute('aria-hidden','true');el.append(f);
+ addEventListener('mousemove',e=>{const r=el.getBoundingClientRect(),k=r.width/el.offsetWidth||1,on=e.clientX>r.left-30&&e.clientX<r.right+30&&e.clientY>r.top-30&&e.clientY<r.bottom+30&&+getComputedStyle(el.closest('.name')||el).opacity>.15;
+  f.style.setProperty('--x',((e.clientX-r.left)/k).toFixed(0)+'px');f.style.setProperty('--y',((e.clientY-r.top)/k).toFixed(0)+'px');f.classList.toggle('on',on)})})})();
 // сетка: кнопка или клавиша G
-(()=>{const g=document.createElement('div');g.id='gridov';g.innerHTML='<i></i>'.repeat(12);document.body.append(g);addEventListener('keydown',e=>{if((e.metaKey||e.ctrlKey)&&e.code==='KeyG'){e.preventDefault();g.classList.toggle('on')}})})();
+(()=>{const g=document.createElement('div');g.id='gridov';g.innerHTML='<i></i>'.repeat(14);document.body.append(g);addEventListener('keydown',e=>{if((e.metaKey||e.ctrlKey)&&e.code==='KeyG'){e.preventDefault();g.classList.toggle('on')}})})();
 </script></body></html>
