@@ -100,6 +100,7 @@
 .drw.on .pn{visibility:visible}
 @media (max-width:760px){.drw .pn{width:100vw;transform:translateY(102%);padding:26px 22px 30px!important;border-radius:0}.drw.on .pn{transform:none}.drw .pg{width:100vw}.drw .dim{background:rgba(17,17,17,.75)}.drw .pn{top:auto!important;bottom:0;max-height:86vh;max-height:86dvh;padding-bottom:calc(26px + env(safe-area-inset-bottom))!important;-webkit-overflow-scrolling:touch}.drw{height:100vh;height:100dvh}.drw .dim{touch-action:none}.drw .pg{overflow:hidden}.drw .x{right:0!important;width:48px!important;height:48px!important}}
 .drw .pn{font:400 14px/1.4 'IBM Plex Mono',monospace;color:#111;text-align:left}.drw .pn p{margin:0 0 10px}.drw .ex{font:500 18px/1.3 'Inter Tight',sans-serif;color:#2f3cff}.drw .hd{display:flex;justify-content:space-between;align-items:baseline;gap:16px;margin:12px 0 22px}.drw .hd h3{margin:0}.drw .hd .pr2{margin:0;white-space:nowrap}.drw .c>p{line-height:1.65;margin-bottom:6px}.drw .lb2{margin:34px 0 12px}.drw .dd{padding:15px 0;gap:6px 18px}.drw .dd p{line-height:1.6}.drw li{padding:10px 0 10px 24px}.drw li::before{top:16px}.drw .w{line-height:1.6}.drw .ex{margin-top:4px}.drw .btn{margin-top:32px}
+#xdrw .bx{display:contents}@media (max-width:760px){#xdrw .bx{display:block;position:absolute;left:0;right:0;bottom:0;z-index:1}#xdrw .bx .pn{position:relative!important;top:auto!important;bottom:auto!important;right:auto!important;width:100%!important;max-height:86vh;max-height:86dvh}#xdrw .bx .x{position:absolute!important;top:-48px!important;right:0!important;width:48px!important;height:48px!important}#xdrw .bx .pg{position:absolute!important;top:0!important;left:0!important;right:0!important;bottom:0!important;width:auto!important;overflow:hidden}}
 .xlock,.xlock body{overflow:hidden!important;overscroll-behavior:none}
 .xtag{display:inline-block;margin-left:8px;padding:3px 7px;border-radius:999px;background:#2f3cff;color:#fff;font:500 10px/1 'IBM Plex Mono',monospace;vertical-align:middle}
 .nfo2{display:inline-grid;place-items:center;flex:none;width:18px;height:18px;margin-left:6px;border-radius:50%;letter-spacing:0;font-style:normal;text-indent:0;background:#fff;color:#111;font:600 11px/1 'Inter Tight';vertical-align:middle}`;
@@ -108,16 +109,13 @@
   const xpOpen = () => {
     if (!d) {
       d = document.createElement('div'); d.id = 'xdrw'; d.className = 'drw'; d.setAttribute('role', 'dialog'); d.setAttribute('aria-modal', 'true');
-      d.innerHTML = '<div class="dim"></div><button class="x" aria-label="' + (EN ? 'Close' : 'Закрыть') + '">×</button><div class="pn"><div class="c"></div></div><div class="pg"></div>'; document.body.append(d);
+      d.innerHTML = '<div class="dim"></div><div class="bx"><button class="x" aria-label="' + (EN ? 'Close' : 'Закрыть') + '">×</button><div class="pn"><div class="c"></div></div><div class="pg"></div></div>'; document.body.append(d);
       const close = () => { if (!d.classList.contains('on') || d._c) return; d._c = 1; const cs = [...d.querySelectorAll('.pg i')].sort(() => Math.random() - .5); cs.forEach((x, i) => setTimeout(() => x.classList.add('on'), i / cs.length * 320));
         setTimeout(() => { d.classList.add('nt'); d.classList.remove('on'); cs.forEach((x, i) => setTimeout(() => x.classList.remove('on'), 40 + i / cs.length * 420)); document.documentElement.classList.remove('xlock'); setTimeout(() => { d.classList.remove('nt'); d._c = 0 }, 520) }, 380) };
-      d._fit = () => { const pn = d.querySelector('.pn'), g = d.querySelector('.pg'), x = d.querySelector('.x');
-        if (innerWidth < 761) { const T = Math.round(pn.getBoundingClientRect().top); g.style.setProperty('top', T + 'px', 'important'); x.style.setProperty('top', Math.max(0, T - 48) + 'px', 'important') } else { g.style.removeProperty('top'); x.style.removeProperty('top') } };
-      const refit = () => d.classList.contains('on') && d._fit(); addEventListener('resize', refit); window.visualViewport && visualViewport.addEventListener('resize', refit);
       d.querySelector('.dim').onclick = close; d.querySelector('.x').onclick = close; addEventListener('keydown', e => e.key === 'Escape' && close())
     }
     d.querySelector('.c').innerHTML = XP; d.querySelectorAll('[data-tg]').forEach(a => { a.href = 'https://t.me/safonovadsgn'; a.target = '_blank'; a.rel = 'noopener' }); d.querySelector('.pn').scrollTop = 0;
-    d._fit(); document.documentElement.classList.add('xlock');
+    document.documentElement.classList.add('xlock');
     const g = d.querySelector('.pg'), cw = g.offsetWidth / 10 || 62, n = 10 * Math.ceil(innerHeight / cw); g.style.gridAutoRows = cw + 'px'; g.innerHTML = '<i></i>'.repeat(n); const cs = [...g.children];
     cs.forEach(x => x.classList.add('on')); d.classList.add('on'); cs.sort(() => Math.random() - .5).forEach((x, i) => setTimeout(() => x.classList.remove('on'), 180 + i / cs.length * 520))
   };
