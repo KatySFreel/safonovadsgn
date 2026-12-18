@@ -99,17 +99,21 @@ body{color:#111;font:14px/1.45 'IBM Plex Mono',monospace;-webkit-font-smoothing:
 #trail{position:fixed;inset:0;width:100vw;height:100vh;pointer-events:none;z-index:9998}
 @media (pointer:coarse){#cur,#trail{display:none}}
 #cur.inv{background:#fff}#cur.inv.hov{background:rgba(255,255,255,.3)}
-.big{font-size:7vw!important;top:16vh!important}.big small{font-size:.4em}
-.stg{position:absolute;left:calc(2vw + (96vw - 260px)/14 + 20px);top:38vh;max-width:70vw}.stg small{display:block;color:#2f3cff;font:500 13px/1 'IBM Plex Mono',monospace;margin-bottom:2vh}
-.stg b{display:block;font:600 9vw/.9 'Inter Tight';letter-spacing:-.06em}.stg p{margin-top:2vh;font-size:18px;color:#555}
-.stg.in b,.stg.in p{animation:stin .7s cubic-bezier(.2,.7,.2,1)}@keyframes stin{from{opacity:0;filter:blur(12px);transform:translateY(20px)}}
-.ms b{font-size:15px}
-@media (max-width:760px){.big{font-size:18vw!important;top:auto!important}.stg{position:relative;left:auto;top:auto;margin:4vh 0}.stg b{font-size:13vw}.ms.cur{display:none!important}}
 .top{display:grid!important;grid-template-columns:1fr auto 1fr}.top .logo{justify-self:start}.top>.btn{justify-self:end}
 .top nav a{transition:color .2s}.top nav a:hover{color:#d0c300}
 .back{position:absolute;left:2vw;top:13vh;font:500 15px/1 'Inter Tight';color:#111;transition:color .2s}.back:hover{color:#2f3cff}
 .hero{position:relative}
 @media (max-width:760px){.back{left:4vw;top:10vh}}
+
+/* r19: процесс — акцент на этапе */
+.big{font-size:4.4vw!important;top:15vh!important;opacity:.9}.big small{font-size:.38em;color:#111}
+.ms{opacity:.3;transition:opacity .4s,transform .6s cubic-bezier(.2,.7,.2,1)}.ms.on{opacity:.55}
+.ms b{font-size:17px!important;transition:font-size .5s}
+.ms p{max-height:0;overflow:hidden;opacity:0;margin:0 auto;width:260px;font-size:14px;line-height:1.45;color:#333;transition:max-height .6s,opacity .5s,margin .5s}
+.ms.cur{opacity:1;transform:translateY(-4vh);z-index:2}.ms.cur b{font-size:30px!important;letter-spacing:-.04em}.ms.cur small{color:#2f3cff}
+.ms.cur p{max-height:8em;opacity:1;margin-top:12px}
+.ms.e0{translate:0 0;text-align:left}.ms.e0 p{margin-left:0}.ms.e1{translate:-100% 0;text-align:right}.ms.e1 p{margin-right:0}
+@media (max-width:760px){.big{font-size:14vw!important}.ms.cur{display:block!important;transform:none}.ms.e0,.ms.e1{translate:-50% 0;text-align:center}.ms p{width:80vw}}
 </style></head><body>
 <svg width="0" height="0" style="position:absolute"><filter id="pencil" x="-10%" y="-10%" width="120%" height="120%"><feTurbulence type="fractalNoise" baseFrequency="1.4" numOctaves="2" seed="3" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="1.6" result="d"/><feColorMatrix in="n" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -1.6 1.5" result="grain"/><feComposite in="d" in2="grain" operator="in"/></filter></svg>
 <div class="top"><a class="logo" href="index.html">safonovadsgn</a><nav><a href="index.html#works">работы</a><a href="index.html#services">услуги</a><a href="index.html#prices">цены</a><a href="index.html#about">обо мне</a></nav><a class="btn btn--sm" href="index.html#hook">Прислать макет →</a></div>
@@ -146,7 +150,6 @@ body{color:#111;font:14px/1.45 'IBM Plex Mono',monospace;-webkit-font-smoothing:
 <section class="proc" id="proc"><div class="pst">
   <h2 class="h2">Процесс</h2><p style="color:#555;margin-top:14px">Каждая точка — день работы. <i style="color:#2f3cff">черновик, уточнить сроки</i></p>
   <div class="big"><span id="dn">01</span><small> день</small></div>
-  <div class="stg"><small id="sn">этап 01</small><b id="st"></b><p id="sd"></p></div>
   <div class="days" id="days"></div>
 </div></section>
 
@@ -185,13 +188,13 @@ const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.targ
 const io2=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;io2.unobserve(e.target);const b=e.target,v=+b.dataset.v,p=b.dataset.p||'',s=b.dataset.s||'',t0=performance.now();
  (function st(n){const t=Math.min(1,(n-t0)/1300),k=1-Math.pow(1-t,3);b.textContent=p+Math.round(v*k)+s;if(t<1)requestAnimationFrame(st)})(t0)}),{threshold:.6});$$('.res b').forEach(b=>io2.observe(b));
 // процесс: 17 рабочих дней + 6 запасных до дедлайна
-const ND=20,NT=20,days=$('#days');days.style.setProperty('--nt',NT);const M=[[0,'Бриф','задачи и аудитория'],[3,'Структура','путь к заявке'],[6,'Дизайн','главная и стиль'],[11,'Все страницы','услуги, кейсы, блог'],[15,'Разработка','вёрстка и анимации'],[19,'Запуск','публикация']];
+const ND=20,NT=20,days=$('#days');days.style.setProperty('--nt',NT);const M=[[0,'Бриф','задачи и аудитория','Разобрались, кому продаёт агентство и что должен сделать посетитель.'],[3,'Структура','путь к заявке','Собрала структуру страниц так, чтобы каждая вела к заявке.'],[6,'Дизайн','главная и стиль','Нарисовала главную и визуальный стиль, согласовали с командой.'],[11,'Все страницы','услуги, кейсы, блог','Разложила стиль на услуги, кейсы и блог.'],[15,'Разработка','вёрстка и анимации','Сверстала всё по макетам, добавила анимации.'],[19,'Запуск','публикация','Опубликовали сайт и проверили заявки.']];
 let h='';for(let i=0;i<NT;i++)h+=`<i class="${i===NT-1&&NT>ND?'dl':''}"></i>`;days.innerHTML=h;
-M.forEach(([d,t,s])=>days.insertAdjacentHTML('beforeend',`<div class="ms" data-d="${d}" style="left:${(d+.5)/NT*100}%"><b>${t}</b><small>${s}</small></div>`));
+M.forEach(([d,t,s,x])=>{const l=(d+.5)/NT*100;days.insertAdjacentHTML('beforeend',`<div class="ms ${l<12?'e0':l>88?'e1':''}" data-d="${d}" style="left:${l}%"><b>${t}</b><small>${s}</small><p>${x||''}</p></div>`)});
 if(NT>ND)days.insertAdjacentHTML('beforeend',`<div class="ms dl on" style="left:${(NT-.5)/NT*100}%"><b>10 декабря</b><small>дедлайн</small></div>`);
 const dots=$$('#days i'),ms=$$('.ms[data-d]'),proc=$('#proc');let last=-1;
 (function f(){const r=proc.getBoundingClientRect(),q=cl(-r.top/(r.height-innerHeight)),k=Math.min(ND-1,Math.floor(q*(ND+.99)));
- if(k!==last){last=k;dots.forEach((d,i)=>d.classList.toggle('on',i<=k&&i<ND));ms.forEach(m=>m.classList.toggle('on',+m.dataset.d<=k));const cu=ms.filter(m=>+m.dataset.d<=k).pop();ms.forEach(m=>m.classList.toggle('cur',m===cu));$('#dn').textContent=String(k+1).padStart(2,'0');if(cu&&$('#st').textContent!==cu.querySelector('b').textContent){const g=$('.stg');g.classList.remove('in');void g.offsetWidth;$('#st').textContent=cu.querySelector('b').textContent;$('#sd').textContent=cu.querySelector('small').textContent;$('#sn').textContent='этап '+String(ms.indexOf(cu)+1).padStart(2,'0')+' / '+String(ms.length).padStart(2,'0');g.classList.add('in')}}
+ if(k!==last){last=k;dots.forEach((d,i)=>d.classList.toggle('on',i<=k&&i<ND));ms.forEach(m=>m.classList.toggle('on',+m.dataset.d<=k));const cu=ms.filter(m=>+m.dataset.d<=k).pop();ms.forEach(m=>m.classList.toggle('cur',m===cu));$('#dn').textContent=String(k+1).padStart(2,'0')}
  requestAnimationFrame(f)})();
 // следующий кейс по скроллу
 (()=>{const n=$('#next');let done=0;(function f(){const r=n.getBoundingClientRect(),q=cl(-r.top/(r.height-innerHeight));n.style.setProperty('--q',q);n.style.setProperty('--b',cl(1-q*2.2));
