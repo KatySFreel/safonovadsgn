@@ -41,20 +41,6 @@
     o.innerHTML = '<i style="background:#2f3cff;opacity:0;transform:scale(1.06)"></i>'.repeat(n); document.body.append(o);
     [...o.children].sort(() => Math.random() - .5).forEach((x, i, A) => setTimeout(() => x.style.opacity = 1, i / A.length * 480)); setTimeout(() => location.href = h, 600);
   });
-  // 5. плавная прокрутка колесом (только мышь/тачпад на компьютере)
-  if (matchMedia('(pointer:fine)').matches && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
-    let tgt = scrollY, cur = scrollY, run = false, mine = false;
-    const max = () => document.documentElement.scrollHeight - innerHeight;
-    const step = () => { cur += (tgt - cur) * .075; if (Math.abs(tgt - cur) < .5) { cur = tgt; run = false } mine = true; scrollTo(0, cur); if (run) requestAnimationFrame(step) };
-    addEventListener('wheel', e => {
-      if (e.ctrlKey || e.defaultPrevented) return;
-      for (let n = e.target; n && n !== document.body; n = n.parentElement) { if (n.nodeType !== 1) continue; const c = getComputedStyle(n); if (/(auto|scroll)/.test(c.overflowY) && n.scrollHeight > n.clientHeight + 1) return; if (n.matches('#mm,.drw')) return }
-      if (Math.abs(e.deltaX) > Math.abs(e.deltaY)) return;
-      e.preventDefault(); if (!run) { tgt = cur = scrollY } tgt = Math.max(0, Math.min(max(), tgt + e.deltaY * (e.deltaMode === 1 ? 40 : 1)));
-      if (!run) { run = true; requestAnimationFrame(step) }
-    }, { passive: false });
-    addEventListener('scroll', () => { if (mine) { mine = false; return } if (!run) tgt = cur = scrollY }, { passive: true });
-  }
 
   // 6. «Сайт за 2 дня»: попап с подробностями (в каталоге и блоге)
   const EN = document.documentElement.lang === 'en';

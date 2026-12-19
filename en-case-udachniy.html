@@ -305,10 +305,6 @@ document.querySelectorAll('.mosaic').forEach(m=>{let h='';for(let y=0;y<15;y++)f
  m.insertAdjacentHTML('afterbegin',h);new IntersectionObserver(es=>es.forEach(e=>e.isIntersecting&&m.classList.add('in')),{threshold:.3}).observe(m)});
 
 
-// плавный скролл колесом
-(()=>{if(matchMedia('(pointer:coarse)').matches)return;let cur=scrollY,tgt=scrollY,run=0;const max=()=>document.documentElement.scrollHeight-innerHeight;
- addEventListener('wheel',e=>{if(e.ctrlKey)return;e.preventDefault();if(!run){cur=tgt=scrollY}tgt=Math.max(0,Math.min(max(),tgt+e.deltaY*(e.deltaMode?40:1)));run=1},{passive:false});
- (function f(){if(run){cur+=(tgt-cur)*.1;if(Math.abs(tgt-cur)<.5){cur=tgt;run=0}scrollTo(0,cur)}requestAnimationFrame(f)})()})();
 
 // курсор — синяя точка, которая чуть «рисует» за собой
 (()=>{if(matchMedia('(pointer:coarse)').matches)return;const d=document.createElement('i');d.id='cur';const cv=document.createElement('canvas');cv.id='trail';document.body.append(cv,d);
@@ -325,4 +321,4 @@ const TG='https://t.me/safonovadsgn';$$('[data-tg]').forEach(a=>{a.href=TG;a.tar
 (()=>{const re=/(^|[\s(«])(в|во|и|с|со|к|ко|на|по|о|об|у|а|за|не|до|из|от|для|что|без|при|или|но|же|как|так|это|мы|я)\s/gi;
  const w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT,{acceptNode:n=>n.parentElement.closest('script,style,svg,#code,.mq')?2:1});const ns=[];while(w.nextNode())ns.push(w.currentNode);
  ns.forEach(n=>{const t=n.textContent.replace(re,(m,a,b)=>a+b+'\u00a0').replace(re,(m,a,b)=>a+b+'\u00a0');if(t!==n.textContent)n.textContent=t})})();
-</script><script src="tg.js?v=20261219k"></script><script src="menu.js?v=20261219k"></script><script src="fx.js?v=20261219k" defer></script><script src="analytics.js?v=20261219k" defer></script></body></html>
+</script><script src="tg.js?v=20261219m"></script><script src="menu.js?v=20261219m"></script><script src="fx.js?v=20261219m" defer></script><script src="analytics.js?v=20261219m" defer></script></body></html>
