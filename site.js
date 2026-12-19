@@ -4,7 +4,7 @@
   const SHOTS = ['pj2/udachniy.webp', 'pin/w21.webp', 'pj2/acqcover.webp', 'pin/w2.webp', 'pj2/morn.webp', 'pin/w26.webp', 'pj2/alekhins.webp', 'pin/w9.webp', 'pj2/claypaky.webp', 'pin/w11.webp', 'pj2/woodslab.webp', 'pin/w27.webp', 'pj2/catalyst.webp', 'pin/w46.webp', 'pj2/sovere.webp', 'pin/w31.webp', 'mc/b8.webp', 'pin/w13.webp', 'pj2/tdgromko.webp', 'pin/w29.webp', 'pin/w43.webp', 'pin/w3.webp', 'pin/w1.webp', 'pin/w14.webp'];
   document.head.insertAdjacentHTML('beforeend', `<style>
 .sfoot{position:relative;height:100vh;margin:16vh calc(50% - 50vw) -8vh;background:#111;color:#fff;overflow:hidden;display:flex;flex-direction:column;justify-content:center;text-align:center;padding:0 2vw}
-.sfoot::after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(circle,rgba(255,255,255,.2) 1px,transparent 1.5px) calc(100vw/-28) calc(100vh/-24)/calc(100vw/14) calc(100vh/12) fixed}
+.sfoot::after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(circle,rgba(255,255,255,.2) 1px,transparent 1.5px) calc(100vw/-28) calc(100vh/-24)/calc(100vw/14) calc(100vh/12)}
 .sfoot .bg{font:800 25vw/.8 'Inter Tight';letter-spacing:-.065em;color:#fff;filter:url(#sfmelt) blur(9px);opacity:.92;margin:0 -2vw;position:relative;z-index:1;pointer-events:none;user-select:none}
 .sfoot .fc{position:absolute;z-index:3;width:7vw;display:block}.sfoot .fc span{display:block;aspect-ratio:1.6;overflow:hidden;background:#222}.sfoot .fc img{width:100%;height:100%;object-fit:cover;object-position:top;transition:opacity .38s,transform .5s}.sfoot .fc:hover img{transform:scale(1.06)}
 .sfoot .ln{position:relative;z-index:6;display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:5vh 0}
