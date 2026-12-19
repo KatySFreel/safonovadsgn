@@ -4,7 +4,7 @@
   st.textContent = `.top{transition:color .25s}.top.tn{mix-blend-mode:normal!important;color:#fff!important}
 .top.tn .btn,.top.tn .btn:hover,.top.tn .mb{background:#fff!important;color:var(--tb,#111)!important}
 .top.tn nav a:hover,.top.tn nav span:hover{color:#fff!important;opacity:.7}
-.top:not(.tn) nav a:hover,.top:not(.tn) nav span:hover,.top:not(.tn) .back:hover{color:#d0c300!important}
+.top:not(.tn) nav a:hover,.top:not(.tn) nav span:hover,.top:not(.tn) .back:hover{color:#d0c300!important}.top.sc:not(.tn) nav a:hover,.top.sc:not(.tn) nav span:hover,.top.sc:not(.tn) .back:hover{color:#2f3cff!important}html.sf .top{mix-blend-mode:normal!important}html.sf .top:not(.tn){color:#111!important}html.sf .top:not(.tn) .btn,html.sf .top:not(.tn) .mb{background:#111!important;color:#fff!important}html.sf .top:not(.tn) .btn:hover{background:#2f3cff!important}html.sf .top:not(.tn) nav a:hover,html.sf .top:not(.tn) nav span:hover,html.sf .top:not(.tn) .back:hover{color:#2f3cff!important}
 .top nav a.on{color:inherit!important;text-decoration:none;position:relative}
 .top nav a.on::before{content:"";position:absolute;left:0;right:0;top:-10px;height:4px;background:radial-gradient(circle,var(--dc,#d0c300) 1.3px,transparent 1.8px) 0 50%/7px 4px repeat-x}
 .top.tn nav a.on::before{--dc:#fff}
